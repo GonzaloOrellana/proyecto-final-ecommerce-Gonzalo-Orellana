@@ -2263,3 +2263,22 @@ body.sin-scroll .toast-contenedor {
         opacity: 1;
     }
 }
+
+/* ==========================================================================
+   18. Tarjetas enlazadas a la página de detalle del producto
+   ========================================================================== */
+.producto-card__enlace {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.producto-card__enlace:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1.5px;
+}
+
+a.producto-card__imagen-contenedor {
+    cursor: pointer;
+}

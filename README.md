@@ -15,6 +15,7 @@ TechLab Store es una tienda online (e-commerce) de laptops, smartphones, tablets
 El sitio obtiene los productos en tiempo real desde una **API REST**, los muestra en tarjetas y permite al usuario:
 
 - Explorar el catálogo completo, filtrarlo por categoría, buscar por nombre o marca y ordenarlo por precio, calificación o descuento.
+- Ver la **página de detalle** de cada producto (galería de imágenes, descripción, stock, envío, garantía, opiniones y productos relacionados) y agregar la cantidad deseada al carrito.
 - Agregar productos al **carrito de compras**, modificar cantidades, eliminarlos o vaciar el carrito.
 - Ver en tiempo real el **contador de productos** y el **total de la compra**.
 - **Simular una compra**, que genera un número de pedido y vacía el carrito.
@@ -33,11 +34,13 @@ proyecto-final-ecommerce-Gonzalo-Orellana/
 │
 ├── pages/
 │   ├── productos.html      # Catálogo completo con búsqueda, filtros y orden (API)
+│   ├── producto.html       # Detalle de un producto (producto.html?id=...)
 │   └── contacto.html       # Formulario de contacto (Formspree + validación JS)
 │
 ├── css/
 │   ├── styles.css          # Estilos globales, componentes, carrito, toasts y media queries
 │   ├── productos.css       # Estilos del banner y las herramientas del catálogo
+│   ├── producto.css        # Estilos de la página de detalle de producto
 │   └── contacto.css        # Estilos del formulario, validación y media queries de contacto
 │
 ├── js/
@@ -65,6 +68,7 @@ proyecto-final-ecommerce-Gonzalo-Orellana/
 ### JavaScript (`js/script.js`)
 - **Fetch API + async/await** para consumir la API REST [DummyJSON](https://dummyjson.com/docs/products) (categorías laptops, smartphones, tablets y accesorios), con estado de carga y botón de reintento ante errores.
 - **Manipulación del DOM** para generar las tarjetas (imagen, título, categoría, calificación y precio), los filtros y la lista del carrito.
+- **Página de detalle**: lee el `id` de la URL con `URLSearchParams`, pide el producto a la API y genera la galería, el selector de cantidad, las opiniones y los productos relacionados.
 - **Carrito dinámico**: agregar, sumar/restar o escribir la cantidad, eliminar, vaciar, contador en el header y total actualizado automáticamente.
 - **Persistencia** con `localStorage` (y sincronización entre pestañas).
 - **Simulación de compra** con número de pedido y resumen.
