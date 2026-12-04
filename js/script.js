@@ -10,7 +10,8 @@
    07. Formulario de contacto (validación + Formspree)
    08. Newsletter (validación)
    09. Menú de navegación móvil (botón hamburguesa)
-   10. Inicialización
+   10. Página de detalle de producto
+   11. Inicialización
    ========================================================================== */
 
 'use strict';
@@ -94,6 +95,12 @@ const ICONO_CARRITO = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height
     <path fill-rule="evenodd" clip-rule="evenodd" d="M14.6645 2.32919C15.035 2.14395 15.4855 2.29412 15.6708 2.6646L17.4841 6.2912C17.9116 6.31294 18.3015 6.34614 18.6548 6.39687C19.7105 6.54845 20.5843 6.87432 21.2053 7.64247C21.8263 8.41062 21.9618 9.33329 21.8888 10.3973C21.8181 11.4285 21.5394 12.7289 21.191 14.3545L20.7396 16.4612C20.5047 17.5577 20.3141 18.4471 20.0743 19.1419C19.8244 19.866 19.4949 20.4614 18.9323 20.9163C18.3696 21.3711 17.7184 21.5685 16.958 21.6611C16.2284 21.75 15.3188 21.75 14.1974 21.75H9.80252C8.6812 21.75 7.77159 21.75 7.04196 21.6611C6.28159 21.5685 5.63033 21.3711 5.06769 20.9163C4.50505 20.4614 4.17561 19.866 3.92569 19.1419C3.68586 18.4471 3.49529 17.5577 3.26035 16.4612L2.80893 14.3546C2.46055 12.7289 2.18188 11.4285 2.11115 10.3973C2.03816 9.33329 2.17371 8.41062 2.7947 7.64247C3.41568 6.87432 4.28947 6.54845 5.34519 6.39687C5.69846 6.34615 6.08832 6.31294 6.51583 6.2912L8.32913 2.6646C8.51437 2.29412 8.96487 2.14395 9.33536 2.32919C9.70584 2.51443 9.85601 2.96494 9.67077 3.33542L8.21244 6.25207C8.576 6.25 8.95865 6.25001 9.36076 6.25001H14.6392C15.0412 6.25001 15.424 6.25 15.7875 6.25207L14.3291 3.33542C14.1439 2.96494 14.2941 2.51443 14.6645 2.32919ZM5.73206 7.85873L5.32913 8.6646C5.14388 9.03509 5.29405 9.48559 5.66454 9.67083C6.03502 9.85607 6.48553 9.70591 6.67077 9.33542L7.45802 7.76092C8.02842 7.75035 8.67786 7.75001 9.42191 7.75001H14.5781C15.3221 7.75001 15.9715 7.75035 16.5419 7.76092L17.3291 9.33542C17.5144 9.70591 17.9649 9.85607 18.3354 9.67083C18.7058 9.48559 18.856 9.03509 18.6708 8.6646L18.2678 7.85872C18.327 7.86588 18.3849 7.87351 18.4416 7.88164C19.3255 8.00855 19.7592 8.23967 20.0388 8.58549C20.3136 8.92548 20.4488 9.38794 20.3953 10.25H3.60471C3.55112 9.38794 3.68634 8.92548 3.9612 8.58549C4.24076 8.23967 4.67449 8.00855 5.55837 7.88164C5.61501 7.87351 5.67289 7.86588 5.73206 7.85873ZM4.28844 14.1C4.09145 13.1807 3.92663 12.409 3.80694 11.75H20.193C20.0733 12.409 19.9085 13.1807 19.7115 14.1L19.2829 16.1C19.0355 17.2546 18.8629 18.0541 18.6564 18.6525C18.4565 19.2314 18.2517 19.5376 17.9893 19.7498C17.7268 19.9619 17.3845 20.0981 16.7766 20.1721C16.1482 20.2487 15.3302 20.25 14.1495 20.25H9.85048C8.66972 20.25 7.85175 20.2487 7.22341 20.1721C6.61545 20.0981 6.27314 19.9619 6.01071 19.7498C5.74827 19.5376 5.54343 19.2314 5.3436 18.6525C5.13707 18.0541 4.96442 17.2546 4.71701 16.1L4.28844 14.1Z" fill="currentColor"/>
 </svg>`;
 
+// Ruta a la página de detalle: desde index.html está dentro de "pages/", desde las subpáginas es relativa
+function urlProducto(id) {
+    const enSubcarpeta = location.pathname.includes('/pages/');
+    return `${enSubcarpeta ? '' : 'pages/'}producto.html?id=${id}`;
+}
+
 // Construye una tarjeta de producto con imagen, título, precio y botón de compra
 function crearCardProducto(producto) {
     const card = document.createElement('article');
@@ -104,15 +111,20 @@ function crearCardProducto(producto) {
     const descuento = Math.round(producto.discountPercentage);
     const precioAnterior = producto.price / (1 - producto.discountPercentage / 100);
     const categoria = CATEGORIAS[producto.category] ?? producto.category;
+    const urlDetalle = urlProducto(producto.id);
 
+    // La imagen y el título llevan a la página de detalle del producto.
+    // La imagen se saca del orden de tabulación para no repetir el mismo enlace dos veces.
     card.innerHTML = `
-        <div class="producto-card__imagen-contenedor">
-            <img src="${escaparHTML(producto.thumbnail)}" alt="${titulo}" class="producto-card__imagen"
+        <a href="${urlDetalle}" class="producto-card__imagen-contenedor" tabindex="-1" aria-hidden="true">
+            <img src="${escaparHTML(producto.thumbnail)}" alt="" class="producto-card__imagen"
                 loading="lazy" width="300" height="300">
-        </div>
+        </a>
         <div class="producto-card__cuerpo">
             <span class="producto-card__categoria">${escaparHTML(categoria)}</span>
-            <h3 class="producto-card__titulo">${titulo}</h3>
+            <h3 class="producto-card__titulo">
+                <a href="${urlDetalle}" class="producto-card__enlace">${titulo}</a>
+            </h3>
             <span class="producto-card__rating" aria-label="Calificación ${producto.rating.toFixed(1)} de 5">
                 <i class="fa-solid fa-star" aria-hidden="true"></i> ${producto.rating.toFixed(1)}
             </span>
@@ -179,7 +191,7 @@ function guardarCarrito() {
 const cantidadTotal = () => carrito.reduce((total, item) => total + item.cantidad, 0);
 const importeTotal = () => carrito.reduce((total, item) => total + item.precio * item.cantidad, 0);
 
-function agregarAlCarrito(id) {
+function agregarAlCarrito(id, cantidad = 1) {
     const producto = buscarProducto(id);
     if (!producto) return;
 
@@ -189,7 +201,7 @@ function agregarAlCarrito(id) {
             mostrarMensaje(`Alcanzaste el máximo de ${CANTIDAD_MAXIMA} unidades.`, 'error');
             return;
         }
-        item.cantidad++;
+        item.cantidad = Math.min(item.cantidad + cantidad, CANTIDAD_MAXIMA);
     } else {
         // Se guarda solo lo necesario para mostrar el carrito en cualquier página
         carrito.push({
@@ -197,13 +209,15 @@ function agregarAlCarrito(id) {
             titulo: producto.title,
             precio: producto.price,
             imagen: producto.thumbnail,
-            cantidad: 1
+            cantidad: Math.min(cantidad, CANTIDAD_MAXIMA)
         });
     }
 
     actualizarCarrito();
     animarContador();
-    mostrarMensaje(`"${producto.title}" se agregó al carrito.`);
+    mostrarMensaje(cantidad > 1
+        ? `Se agregaron ${cantidad} unidades de "${producto.title}" al carrito.`
+        : `"${producto.title}" se agregó al carrito.`);
 }
 
 function cambiarCantidad(id, nuevaCantidad) {
@@ -777,10 +791,246 @@ function iniciarMenuMovil() {
 }
 
 
-/* --- 10. Inicialización --- */
+/* --- 10. Página de detalle de producto (pages/producto.html?id=...) --- */
+
+// Estrellas de calificación (llenas, media y vacías) para un valor de 0 a 5
+function crearEstrellas(valor) {
+    const redondeado = Math.round(valor * 2) / 2;
+    return Array.from({ length: 5 }, (_, indice) => {
+        if (redondeado >= indice + 1) return '<i class="fa-solid fa-star" aria-hidden="true"></i>';
+        if (redondeado === indice + 0.5) return '<i class="fa-solid fa-star-half-stroke" aria-hidden="true"></i>';
+        return '<i class="fa-regular fa-star" aria-hidden="true"></i>';
+    }).join('');
+}
+
+// Devuelve la traducción al español (js/traducciones.js) o el texto original si no la hay
+function traducir(grupo, clave) {
+    if (typeof TRADUCCIONES === 'undefined' || clave == null) return clave;
+    return TRADUCCIONES[grupo]?.[clave] ?? clave;
+}
+
+function renderizarDetalle(producto) {
+    const traduccion = traducir('descripciones', producto.id);
+    const descripcion = typeof traduccion === 'string' ? traduccion : producto.description;
+    const contenedor = document.getElementById('detalle-contenido');
+    const titulo = escaparHTML(producto.title);
+    const categoria = CATEGORIAS[producto.category] ?? producto.category;
+    const precioAnterior = producto.price / (1 - producto.discountPercentage / 100);
+    const maximo = Math.max(1, Math.min(producto.stock, CANTIDAD_MAXIMA));
+    const imagenes = producto.images?.length ? producto.images : [producto.thumbnail];
+    const cantidadResenas = producto.reviews?.length ?? 0;
+
+    // SEO: título y descripción de la pestaña con los datos del producto
+    document.title = `${producto.title} | TechLab Store`;
+    document.querySelector('meta[name="description"]')
+        ?.setAttribute('content', `${producto.title}: ${descripcion}`.slice(0, 155));
+
+    // Ruta de navegación (breadcrumb)
+    const migasCategoria = document.getElementById('migas-categoria');
+    migasCategoria.innerHTML = `<a href="productos.html?categoria=${encodeURIComponent(producto.category)}" class="migas__enlace">${escaparHTML(categoria)}</a>`;
+    migasCategoria.hidden = false;
+    document.getElementById('migas-actual').textContent = producto.title;
+
+    contenedor.setAttribute('aria-busy', 'false');
+    contenedor.innerHTML = `
+        <article class="detalle">
+            <div class="detalle__galeria">
+                <div class="detalle__imagen-principal">
+                    <img src="${escaparHTML(imagenes[0])}" alt="${titulo}" id="detalle-imagen" width="600" height="600">
+                </div>
+                ${imagenes.length > 1 ? `
+                <div class="detalle__miniaturas" role="group" aria-label="Imágenes del producto">
+                    ${imagenes.map((imagen, indice) => `
+                    <button type="button" class="detalle__miniatura" data-imagen="${escaparHTML(imagen)}"
+                        aria-label="Ver imagen ${indice + 1} de ${imagenes.length}" aria-pressed="${indice === 0}">
+                        <img src="${escaparHTML(imagen)}" alt="" loading="lazy" width="76" height="76">
+                    </button>`).join('')}
+                </div>` : ''}
+            </div>
+
+            <div class="detalle__info">
+                <span class="producto-card__categoria">${escaparHTML(categoria)}</span>
+                <h1 class="detalle__titulo" id="detalle-titulo">${titulo}</h1>
+
+                <div class="detalle__meta">
+                    <span class="detalle__estrellas" role="img" aria-label="Calificación ${producto.rating.toFixed(1)} de 5">
+                        ${crearEstrellas(producto.rating)}
+                    </span>
+                    <span><strong>${producto.rating.toFixed(1)}</strong>
+                        ${cantidadResenas ? `· <a href="#resenas-producto" class="migas__enlace">${cantidadResenas} opiniones</a>` : ''}</span>
+                    ${producto.brand ? `<span>Marca: <strong>${escaparHTML(producto.brand)}</strong></span>` : ''}
+                </div>
+
+                <div class="detalle__precios">
+                    <span class="detalle__precio-ahora"><span class="sr-only">Precio: </span>${formatearPrecio(producto.price)}</span>
+                    ${producto.discountPercentage > 0 ? `<span class="detalle__precio-antes"><span class="sr-only">Antes: </span>${formatearPrecio(precioAnterior)}</span>` : ''}
+                </div>
+
+                <p class="detalle__descripcion">${escaparHTML(descripcion)}</p>
+
+                <div class="detalle__compra">
+                    <div class="carrito-item__cantidad">
+                        <button type="button" class="carrito-item__btn" id="detalle-restar" aria-label="Quitar una unidad" disabled>
+                            <i class="fa-solid fa-minus" aria-hidden="true"></i>
+                        </button>
+                        <input type="number" class="carrito-item__input" id="detalle-cantidad" value="1" min="1" max="${maximo}"
+                            aria-label="Cantidad">
+                        <button type="button" class="carrito-item__btn" id="detalle-sumar" aria-label="Agregar una unidad"
+                            ${maximo <= 1 ? 'disabled' : ''}>
+                            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <button type="button" class="btn btn--destacado detalle__agregar" id="detalle-agregar"
+                        ${producto.stock < 1 ? 'disabled' : ''}>
+                        ${ICONO_CARRITO.replace('width="16" height="16"', 'width="18" height="18"')}
+                        ${producto.stock < 1 ? 'Sin stock' : 'Agregar al carrito'}
+                    </button>
+                </div>
+
+                <ul class="detalle__datos">
+                    <li class="detalle__dato"><i class="fa-solid fa-box" aria-hidden="true"></i>
+                        <span>Stock disponible: <strong>${producto.stock} ${producto.stock === 1 ? 'unidad' : 'unidades'}</strong></span></li>
+                    <li class="detalle__dato"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
+                        <span>Envío: <strong>${escaparHTML(traducir('envios', producto.shippingInformation) ?? 'A coordinar')}</strong></span></li>
+                    <li class="detalle__dato"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                        <span>Garantía: <strong>${escaparHTML(traducir('garantias', producto.warrantyInformation) ?? 'Oficial del fabricante')}</strong></span></li>
+                    <li class="detalle__dato"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                        <span>Devoluciones: <strong>${escaparHTML(traducir('devoluciones', producto.returnPolicy) ?? '30 días')}</strong></span></li>
+                </ul>
+            </div>
+        </article>`;
+
+    iniciarControlesDetalle(producto, maximo);
+    renderizarResenas(producto.reviews ?? []);
+}
+
+// Galería, selector de cantidad y botón "Agregar al carrito" del detalle
+function iniciarControlesDetalle(producto, maximo) {
+    const imagenPrincipal = document.getElementById('detalle-imagen');
+    const miniaturas = document.querySelector('.detalle__miniaturas');
+    miniaturas?.addEventListener('click', (evento) => {
+        const boton = evento.target.closest('.detalle__miniatura');
+        if (!boton) return;
+        imagenPrincipal.src = boton.dataset.imagen;
+        miniaturas.querySelectorAll('.detalle__miniatura').forEach((elemento) => {
+            elemento.setAttribute('aria-pressed', String(elemento === boton));
+        });
+    });
+
+    const input = document.getElementById('detalle-cantidad');
+    const restar = document.getElementById('detalle-restar');
+    const sumar = document.getElementById('detalle-sumar');
+
+    const fijarCantidad = (valor) => {
+        const numero = Number.parseInt(valor, 10);
+        const cantidad = Number.isNaN(numero) ? 1 : Math.min(Math.max(numero, 1), maximo);
+        input.value = cantidad;
+        restar.disabled = cantidad <= 1;
+        sumar.disabled = cantidad >= maximo;
+    };
+
+    restar.addEventListener('click', () => fijarCantidad(Number(input.value) - 1));
+    sumar.addEventListener('click', () => fijarCantidad(Number(input.value) + 1));
+    input.addEventListener('change', () => fijarCantidad(input.value));
+
+    document.getElementById('detalle-agregar').addEventListener('click', () => {
+        agregarAlCarrito(producto.id, Number(input.value));
+        fijarCantidad(1);
+    });
+}
+
+// Opiniones de clientes con las mismas tarjetas de las reseñas del inicio (CSS Grid)
+function renderizarResenas(resenas) {
+    const seccion = document.getElementById('resenas-producto');
+    if (resenas.length === 0) return;
+
+    const formatoFecha = new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
+    document.getElementById('lista-resenas').innerHTML = resenas.map((resena) => `
+        <article class="testimonio-card">
+            <div class="testimonio-card__cabecera">
+                <div class="testimonio-card__estrellas" role="img" aria-label="Calificación: ${resena.rating} de 5 estrellas">
+                    ${crearEstrellas(resena.rating)}
+                </div>
+            </div>
+            <blockquote class="testimonio-card__cita">
+                <p class="testimonio-card__comentario">"${escaparHTML(traducir('opiniones', resena.comment))}"</p>
+            </blockquote>
+            <div class="testimonio-card__autor">
+                <span class="testimonio-card__inicial" aria-hidden="true">${escaparHTML(resena.reviewerName.charAt(0))}</span>
+                <div class="testimonio-card__datos">
+                    <h3 class="testimonio-card__nombre">${escaparHTML(resena.reviewerName)}</h3>
+                    <span class="testimonio-card__cargo">${formatoFecha.format(new Date(resena.date))}</span>
+                </div>
+            </div>
+        </article>`).join('');
+    seccion.hidden = false;
+}
+
+// Productos de la misma categoría (sin repetir el actual)
+async function cargarRelacionados(producto) {
+    try {
+        const respuesta = await fetch(`${API_URL}${producto.category}?limit=0&select=${CAMPOS_API}`);
+        if (!respuesta.ok) return;
+        const datos = await respuesta.json();
+        const relacionados = datos.products.filter((item) => item.id !== producto.id).slice(0, 4);
+        if (relacionados.length === 0) return;
+
+        // Se suman al catálogo en memoria para que sus botones "agregar" funcionen
+        productos.push(...relacionados);
+        renderizarProductos(document.getElementById('lista-relacionados'), relacionados);
+        document.getElementById('enlace-categoria').href = `productos.html?categoria=${encodeURIComponent(producto.category)}`;
+        document.getElementById('relacionados').hidden = false;
+    } catch (error) {
+        console.error('Error al cargar productos relacionados:', error);
+    }
+}
+
+function mostrarProductoNoEncontrado(mensaje) {
+    const contenedor = document.getElementById('detalle-contenido');
+    contenedor.setAttribute('aria-busy', 'false');
+    contenedor.innerHTML = `
+        <div class="estado-error" role="alert">
+            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+            <p>${mensaje}</p>
+            <a href="productos.html" class="btn btn--secundario">Volver al catálogo</a>
+        </div>`;
+}
+
+async function iniciarDetalleProducto() {
+    const contenedor = document.getElementById('detalle-contenido');
+    if (!contenedor) return;
+
+    // El id del producto llega en la URL: producto.html?id=78
+    const id = Number(new URLSearchParams(location.search).get('id'));
+    if (!Number.isInteger(id) || id <= 0) {
+        mostrarProductoNoEncontrado('No encontramos el producto que buscás.');
+        return;
+    }
+
+    try {
+        const respuesta = await fetch(`https://dummyjson.com/products/${id}`);
+        if (respuesta.status === 404) {
+            mostrarProductoNoEncontrado('Este producto no existe o ya no está disponible.');
+            return;
+        }
+        if (!respuesta.ok) throw new Error(`La API respondió con el estado ${respuesta.status}`);
+
+        const producto = await respuesta.json();
+        productos = [producto];
+        renderizarDetalle(producto);
+        cargarRelacionados(producto);
+    } catch (error) {
+        console.error('Error al obtener el producto:', error);
+        mostrarProductoNoEncontrado('No pudimos cargar el producto. Revisá tu conexión e intentá nuevamente.');
+    }
+}
+
+
+/* --- 11. Inicialización --- */
 
 document.addEventListener('DOMContentLoaded', () => {
     iniciarMenuMovil();
+    iniciarDetalleProducto();
     iniciarPanelCarrito();
     renderizarCarrito();
     iniciarDestacados();
