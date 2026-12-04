@@ -4,6 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="TechLab Store: tienda online de laptops, smartphones, tablets y accesorios tech para desarrolladores. Ofertas, envíos y compra simple.">
+    <meta name="keywords" content="ecommerce, tienda tecnología, laptops, smartphones, tablets, accesorios, periféricos, desarrolladores">
+    <meta name="author" content="Gonzalo Orellana">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://gonzaloorellana.github.io/proyecto-final-ecommerce-Gonzalo-Orellana/">
+
+    <!-- --- SEO: Open Graph (vista previa al compartir en redes) --- -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:site_name" content="TechLab Store">
+    <meta property="og:title" content="TechLab Store | Equipamiento Tech para Desarrolladores">
+    <meta property="og:description" content="TechLab Store: tienda online de laptops, smartphones, tablets y accesorios tech para desarrolladores. Ofertas, envíos y compra simple.">
+    <meta property="og:url" content="https://gonzaloorellana.github.io/proyecto-final-ecommerce-Gonzalo-Orellana/">
+    <meta property="og:image" content="https://gonzaloorellana.github.io/proyecto-final-ecommerce-Gonzalo-Orellana/img/hero.png">
+    <meta name="twitter:card" content="summary_large_image">
     <title>TechLab Store | Equipamiento Tech para Desarrolladores</title>
 
     <!-- --- Recurso: Tipografías Google Fonts (Michroma, Plus Jakarta Sans, DM Sans y Monoton) --- -->
@@ -18,48 +35,75 @@
 
     <!-- --- Estilos: Hoja de Estilos Externa Global --- -->
     <link rel="stylesheet" href="css/styles.css">
+
+    <!-- --- Interactividad: Script externo (API, carrito, validaciones) --- -->
+    <script src="js/script.js" defer></script>
 </head>
 
 <body>
+
+    <!-- --- Accesibilidad: Enlace para saltar directamente al contenido principal --- -->
+    <a href="#contenido-principal" class="saltar-contenido">Saltar al contenido principal</a>
 
     <!-- --- 01. Header y Barra de Navegación --- -->
     <header class="header">
         <div class="header__contenedor">
             <a href="#inicio" class="header__marca">
-                <i class="fa-solid fa-laptop-code header__logo-icono"></i>
+                <i class="fa-solid fa-laptop-code header__logo-icono" aria-hidden="true"></i>
                 <h1 class="header__titulo">TechLab<span>.</span></h1>
             </a>
 
             <!-- --- Subcomponente: Grupo de Navegación y Carrito --- -->
             <div class="header__derecha">
                 <!-- --- Subcomponente: Menú de Enlaces --- -->
-                <nav class="nav">
+                <nav class="nav" id="menu-principal" aria-label="Navegación principal">
+                    <!-- --- Subcomponente: Encabezado del menú lateral (solo visible en celulares) --- -->
+                    <div class="nav__panel-header">
+                        <span class="nav__panel-titulo">Menú</span>
+                        <button type="button" class="nav__cerrar" id="btn-cerrar-menu" aria-label="Cerrar menú">
+                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                        </button>
+                    </div>
                     <ul class="nav__lista">
-                        <li class="nav__item"><a href="#inicio" class="nav__enlace nav__enlace--activo">Inicio</a></li>
+                        <li class="nav__item"><a href="#inicio" class="nav__enlace nav__enlace--activo" aria-current="page">Inicio</a></li>
+                        <li class="nav__item"><a href="#productos" class="nav__enlace">Ofertas</a></li>
+                        <li class="nav__item"><a href="#testimonios" class="nav__enlace">Reseñas</a></li>
                         <li class="nav__item"><a href="pages/productos.html" class="nav__enlace">Productos</a></li>
                         <li class="nav__item"><a href="pages/contacto.html" class="nav__enlace">Contacto</a></li>
-                        <li class="nav__item">
-                            <button type="button" class="nav__enlace nav__enlace--carrito"
-                                aria-label="Carrito de compras" title="Carrito">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                                    fill="none">
-                                    <path
-                                        d="M9.99995 13.25C9.58573 13.25 9.24995 13.5858 9.24995 14C9.24995 14.4142 9.58573 14.75 9.99995 14.75H13.9999C14.4142 14.75 14.7499 14.4142 14.7499 14C14.7499 13.5858 14.4142 13.25 13.9999 13.25H9.99995Z"
-                                        fill="currentColor" />
-                                    <path fill-rule="evenodd" clip-rule="evenodd"
-                                        d="M14.6645 2.32919C15.035 2.14395 15.4855 2.29412 15.6708 2.6646L17.4841 6.2912C17.9116 6.31294 18.3015 6.34614 18.6548 6.39687C19.7105 6.54845 20.5843 6.87432 21.2053 7.64247C21.8263 8.41062 21.9618 9.33329 21.8888 10.3973C21.8181 11.4285 21.5394 12.7289 21.191 14.3545L20.7396 16.4612C20.5047 17.5577 20.3141 18.4471 20.0743 19.1419C19.8244 19.866 19.4949 20.4614 18.9323 20.9163C18.3696 21.3711 17.7184 21.5685 16.958 21.6611C16.2284 21.75 15.3188 21.75 14.1974 21.75H9.80252C8.6812 21.75 7.77159 21.75 7.04196 21.6611C6.28159 21.5685 5.63033 21.3711 5.06769 20.9163C4.50505 20.4614 4.17561 19.866 3.92569 19.1419C3.68586 18.4471 3.49529 17.5577 3.26035 16.4612L2.80893 14.3546C2.46055 12.7289 2.18188 11.4285 2.11115 10.3973C2.03816 9.33329 2.17371 8.41062 2.7947 7.64247C3.41568 6.87432 4.28947 6.54845 5.34519 6.39687C5.69846 6.34615 6.08832 6.31294 6.51583 6.2912L8.32913 2.6646C8.51437 2.29412 8.96487 2.14395 9.33536 2.32919C9.70584 2.51443 9.85601 2.96494 9.67077 3.33542L8.21244 6.25207C8.576 6.25 8.95865 6.25001 9.36076 6.25001H14.6392C15.0412 6.25001 15.424 6.25 15.7875 6.25207L14.3291 3.33542C14.1439 2.96494 14.2941 2.51443 14.6645 2.32919ZM5.73206 7.85873L5.32913 8.6646C5.14388 9.03509 5.29405 9.48559 5.66454 9.67083C6.03502 9.85607 6.48553 9.70591 6.67077 9.33542L7.45802 7.76092C8.02842 7.75035 8.67786 7.75001 9.42191 7.75001H14.5781C15.3221 7.75001 15.9715 7.75035 16.5419 7.76092L17.3291 9.33542C17.5144 9.70591 17.9649 9.85607 18.3354 9.67083C18.7058 9.48559 18.856 9.03509 18.6708 8.6646L18.2678 7.85872C18.327 7.86588 18.3849 7.87351 18.4416 7.88164C19.3255 8.00855 19.7592 8.23967 20.0388 8.58549C20.3136 8.92548 20.4488 9.38794 20.3953 10.25H3.60471C3.55112 9.38794 3.68634 8.92548 3.9612 8.58549C4.24076 8.23967 4.67449 8.00855 5.55837 7.88164C5.61501 7.87351 5.67289 7.86588 5.73206 7.85873ZM4.28844 14.1C4.09145 13.1807 3.92663 12.409 3.80694 11.75H20.193C20.0733 12.409 19.9085 13.1807 19.7115 14.1L19.2829 16.1C19.0355 17.2546 18.8629 18.0541 18.6564 18.6525C18.4565 19.2314 18.2517 19.5376 17.9893 19.7498C17.7268 19.9619 17.3845 20.0981 16.7766 20.1721C16.1482 20.2487 15.3302 20.25 14.1495 20.25H9.85048C8.66972 20.25 7.85175 20.2487 7.22341 20.1721C6.61545 20.0981 6.27314 19.9619 6.01071 19.7498C5.74827 19.5376 5.54343 19.2314 5.3436 18.6525C5.13707 18.0541 4.96442 17.2546 4.71701 16.1L4.28844 14.1Z"
-                                        fill="currentColor" />
-                                </svg>
-                            </button>
-                        </li>
                     </ul>
                 </nav>
+
+                <!-- --- Subcomponente: Botón del carrito con contador --- -->
+                <button type="button" class="nav__enlace nav__enlace--carrito" id="btn-carrito"
+                    aria-label="Abrir carrito de compras" aria-controls="carrito"
+                    aria-expanded="false" title="Carrito">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                        fill="none" aria-hidden="true" focusable="false">
+                        <path
+                            d="M9.99995 13.25C9.58573 13.25 9.24995 13.5858 9.24995 14C9.24995 14.4142 9.58573 14.75 9.99995 14.75H13.9999C14.4142 14.75 14.7499 14.4142 14.7499 14C14.7499 13.5858 14.4142 13.25 13.9999 13.25H9.99995Z"
+                            fill="currentColor" />
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M14.6645 2.32919C15.035 2.14395 15.4855 2.29412 15.6708 2.6646L17.4841 6.2912C17.9116 6.31294 18.3015 6.34614 18.6548 6.39687C19.7105 6.54845 20.5843 6.87432 21.2053 7.64247C21.8263 8.41062 21.9618 9.33329 21.8888 10.3973C21.8181 11.4285 21.5394 12.7289 21.191 14.3545L20.7396 16.4612C20.5047 17.5577 20.3141 18.4471 20.0743 19.1419C19.8244 19.866 19.4949 20.4614 18.9323 20.9163C18.3696 21.3711 17.7184 21.5685 16.958 21.6611C16.2284 21.75 15.3188 21.75 14.1974 21.75H9.80252C8.6812 21.75 7.77159 21.75 7.04196 21.6611C6.28159 21.5685 5.63033 21.3711 5.06769 20.9163C4.50505 20.4614 4.17561 19.866 3.92569 19.1419C3.68586 18.4471 3.49529 17.5577 3.26035 16.4612L2.80893 14.3546C2.46055 12.7289 2.18188 11.4285 2.11115 10.3973C2.03816 9.33329 2.17371 8.41062 2.7947 7.64247C3.41568 6.87432 4.28947 6.54845 5.34519 6.39687C5.69846 6.34615 6.08832 6.31294 6.51583 6.2912L8.32913 2.6646C8.51437 2.29412 8.96487 2.14395 9.33536 2.32919C9.70584 2.51443 9.85601 2.96494 9.67077 3.33542L8.21244 6.25207C8.576 6.25 8.95865 6.25001 9.36076 6.25001H14.6392C15.0412 6.25001 15.424 6.25 15.7875 6.25207L14.3291 3.33542C14.1439 2.96494 14.2941 2.51443 14.6645 2.32919ZM5.73206 7.85873L5.32913 8.6646C5.14388 9.03509 5.29405 9.48559 5.66454 9.67083C6.03502 9.85607 6.48553 9.70591 6.67077 9.33542L7.45802 7.76092C8.02842 7.75035 8.67786 7.75001 9.42191 7.75001H14.5781C15.3221 7.75001 15.9715 7.75035 16.5419 7.76092L17.3291 9.33542C17.5144 9.70591 17.9649 9.85607 18.3354 9.67083C18.7058 9.48559 18.856 9.03509 18.6708 8.6646L18.2678 7.85872C18.327 7.86588 18.3849 7.87351 18.4416 7.88164C19.3255 8.00855 19.7592 8.23967 20.0388 8.58549C20.3136 8.92548 20.4488 9.38794 20.3953 10.25H3.60471C3.55112 9.38794 3.68634 8.92548 3.9612 8.58549C4.24076 8.23967 4.67449 8.00855 5.55837 7.88164C5.61501 7.87351 5.67289 7.86588 5.73206 7.85873ZM4.28844 14.1C4.09145 13.1807 3.92663 12.409 3.80694 11.75H20.193C20.0733 12.409 19.9085 13.1807 19.7115 14.1L19.2829 16.1C19.0355 17.2546 18.8629 18.0541 18.6564 18.6525C18.4565 19.2314 18.2517 19.5376 17.9893 19.7498C17.7268 19.9619 17.3845 20.0981 16.7766 20.1721C16.1482 20.2487 15.3302 20.25 14.1495 20.25H9.85048C8.66972 20.25 7.85175 20.2487 7.22341 20.1721C6.61545 20.0981 6.27314 19.9619 6.01071 19.7498C5.74827 19.5376 5.54343 19.2314 5.3436 18.6525C5.13707 18.0541 4.96442 17.2546 4.71701 16.1L4.28844 14.1Z"
+                            fill="currentColor" />
+                    </svg>
+                    <span class="carrito-contador" id="carrito-contador">0</span>
+                </button>
+
+                <!-- --- Subcomponente: Botón hamburguesa (abre el menú en celulares) --- -->
+                <button type="button" class="nav__hamburguesa" id="btn-menu" aria-label="Abrir menú"
+                    aria-controls="menu-principal" aria-expanded="false">
+                    <span class="nav__hamburguesa-linea" aria-hidden="true"></span>
+                    <span class="nav__hamburguesa-linea" aria-hidden="true"></span>
+                    <span class="nav__hamburguesa-linea" aria-hidden="true"></span>
+                </button>
             </div>
         </div>
+        <!-- --- Fondo difuminado detrás del menú lateral --- -->
+        <div class="nav-overlay" id="nav-overlay" hidden></div>
     </header>
 
     <!-- --- Contenido Principal (Main) --- -->
-    <main class="main">
+    <main id="contenido-principal" tabindex="-1" class="main">
 
         <!-- --- 02. Hero / Sección Principal de Bienvenida --- -->
         <section id="inicio" class="hero">
@@ -90,7 +134,7 @@
                         <h2 class="categorias__titulo">Categorías</h2>
                     </div>
                     <a href="pages/productos.html" class="categorias__enlace-todos">
-                        Ver catálogo <i class="fa-solid fa-arrow-right"></i>
+                        Ver catálogo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                     </a>
                 </div>
 
@@ -105,9 +149,9 @@
                                 <h3 class="categoria-card__titulo">Smartwatches</h3>
                                 <span class="categoria-card__subtitulo">142 Productos</span>
                             </div>
-                            <button type="button" class="categoria-card__boton" aria-label="Ver Smartwatches">
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </button>
+                            <a href="pages/productos.html" class="categoria-card__boton" aria-label="Ver Smartwatches en el catálogo">
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </a>
                         </div>
                     </article>
 
@@ -122,10 +166,9 @@
                                 <h3 class="categoria-card__titulo">Auriculares Inalámbricos</h3>
                                 <span class="categoria-card__subtitulo">132 Productos</span>
                             </div>
-                            <button type="button" class="categoria-card__boton"
-                                aria-label="Ver Auriculares Inalámbricos">
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </button>
+                            <a href="pages/productos.html" class="categoria-card__boton" aria-label="Ver Auriculares Inalámbricos en el catálogo">
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </a>
                         </div>
                     </article>
 
@@ -139,9 +182,9 @@
                                 <h3 class="categoria-card__titulo">Auriculares Over-Ear</h3>
                                 <span class="categoria-card__subtitulo">40 Productos</span>
                             </div>
-                            <button type="button" class="categoria-card__boton" aria-label="Ver Auriculares Over-Ear">
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </button>
+                            <a href="pages/productos.html" class="categoria-card__boton" aria-label="Ver Auriculares Over-Ear en el catálogo">
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </a>
                         </div>
                     </article>
 
@@ -155,9 +198,9 @@
                                 <h3 class="categoria-card__titulo">Periféricos Gaming</h3>
                                 <span class="categoria-card__subtitulo">60 Productos</span>
                             </div>
-                            <button type="button" class="categoria-card__boton" aria-label="Ver Periféricos Gaming">
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </button>
+                            <a href="pages/productos.html" class="categoria-card__boton" aria-label="Ver Periféricos Gaming en el catálogo">
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </a>
                         </div>
                     </article>
                 </div>
@@ -167,132 +210,17 @@
         <!-- --- 04. Sección Productos / Grandes Descuentos (Flexbox) --- -->
         <section id="productos" class="seccion productos">
             <div class="productos__header">
-                <h2 class="productos__titulo">Grandes Descuentos de Hoy</h2>
+                <h2 class="productos__titulo" id="titulo-ofertas">Grandes Descuentos de Hoy</h2>
                 <a href="pages/productos.html" class="productos__enlace-todos">
-                    Ver todos <i class="fa-solid fa-arrow-right"></i>
+                    Ver todos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                 </a>
             </div>
 
-            <div class="productos__contenedor-flex">
-                <!-- --- Tarjeta 01: Teclado Mecánico Pro --- -->
-                <article class="producto-card">
-                    <div class="producto-card__imagen-contenedor">
-                        <img src="https://www.gamingcity.com.ar/images/00000000000185514169118551.jpg"
-                            alt="Teclado Mecánico Pro RGB" class="producto-card__imagen" loading="lazy">
-                    </div>
-                    <div class="producto-card__cuerpo">
-                        <span class="producto-card__categoria">Teclados</span>
-                        <h3 class="producto-card__titulo">Teclado Mecánico Pro</h3>
-                        <div class="producto-card__precio-fila">
-                            <div class="producto-card__precio-bloque">
-                                <span class="producto-card__precio-antes">$94.999</span>
-                                <span class="producto-card__precio-ahora">$74.999</span>
-                            </div>
-                            <button type="button" class="btn btn--carrito"
-                                aria-label="Agregar Teclado Mecánico Pro al carrito">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                                    fill="none" aria-hidden="true">
-                                    <path
-                                        d="M9.99995 13.25C9.58573 13.25 9.24995 13.5858 9.24995 14C9.24995 14.4142 9.58573 14.75 9.99995 14.75H13.9999C14.4142 14.75 14.7499 14.4142 14.7499 14C14.7499 13.5858 14.4142 13.25 13.9999 13.25H9.99995Z"
-                                        fill="currentColor" />
-                                    <path fill-rule="evenodd" clip-rule="evenodd"
-                                        d="M14.6645 2.32919C15.035 2.14395 15.4855 2.29412 15.6708 2.6646L17.4841 6.2912C17.9116 6.31294 18.3015 6.34614 18.6548 6.39687C19.7105 6.54845 20.5843 6.87432 21.2053 7.64247C21.8263 8.41062 21.9618 9.33329 21.8888 10.3973C21.8181 11.4285 21.5394 12.7289 21.191 14.3545L20.7396 16.4612C20.5047 17.5577 20.3141 18.4471 20.0743 19.1419C19.8244 19.866 19.4949 20.4614 18.9323 20.9163C18.3696 21.3711 17.7184 21.5685 16.958 21.6611C16.2284 21.75 15.3188 21.75 14.1974 21.75H9.80252C8.6812 21.75 7.77159 21.75 7.04196 21.6611C6.28159 21.5685 5.63033 21.3711 5.06769 20.9163C4.50505 20.4614 4.17561 19.866 3.92569 19.1419C3.68586 18.4471 3.49529 17.5577 3.26035 16.4612L2.80893 14.3546C2.46055 12.7289 2.18188 11.4285 2.11115 10.3973C2.03816 9.33329 2.17371 8.41062 2.7947 7.64247C3.41568 6.87432 4.28947 6.54845 5.34519 6.39687C5.69846 6.34615 6.08832 6.31294 6.51583 6.2912L8.32913 2.6646C8.51437 2.29412 8.96487 2.14395 9.33536 2.32919C9.70584 2.51443 9.85601 2.96494 9.67077 3.33542L8.21244 6.25207C8.576 6.25 8.95865 6.25001 9.36076 6.25001H14.6392C15.0412 6.25001 15.424 6.25 15.7875 6.25207L14.3291 3.33542C14.1439 2.96494 14.2941 2.51443 14.6645 2.32919ZM5.73206 7.85873L5.32913 8.6646C5.14388 9.03509 5.29405 9.48559 5.66454 9.67083C6.03502 9.85607 6.48553 9.70591 6.67077 9.33542L7.45802 7.76092C8.02842 7.75035 8.67786 7.75001 9.42191 7.75001H14.5781C15.3221 7.75001 15.9715 7.75035 16.5419 7.76092L17.3291 9.33542C17.5144 9.70591 17.9649 9.85607 18.3354 9.67083C18.7058 9.48559 18.856 9.03509 18.6708 8.6646L18.2678 7.85872C18.327 7.86588 18.3849 7.87351 18.4416 7.88164C19.3255 8.00855 19.7592 8.23967 20.0388 8.58549C20.3136 8.92548 20.4488 9.38794 20.3953 10.25H3.60471C3.55112 9.38794 3.68634 8.92548 3.9612 8.58549C4.24076 8.23967 4.67449 8.00855 5.55837 7.88164C5.61501 7.87351 5.67289 7.86588 5.73206 7.85873ZM4.28844 14.1C4.09145 13.1807 3.92663 12.409 3.80694 11.75H20.193C20.0733 12.409 19.9085 13.1807 19.7115 14.1L19.2829 16.1C19.0355 17.2546 18.8629 18.0541 18.6564 18.6525C18.4565 19.2314 18.2517 19.5376 17.9893 19.7498C17.7268 19.9619 17.3845 20.0981 16.7766 20.1721C16.1482 20.2487 15.3302 20.25 14.1495 20.25H9.85048C8.66972 20.25 7.85175 20.2487 7.22341 20.1721C6.61545 20.0981 6.27314 19.9619 6.01071 19.7498C5.74827 19.5376 5.54343 19.2314 5.3436 18.6525C5.13707 18.0541 4.96442 17.2546 4.71701 16.1L4.28844 14.1Z"
-                                        fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                </article>
+            <p class="productos__subtitulo">Productos obtenidos en tiempo real desde nuestra API con los mayores descuentos.</p>
 
-                <!-- --- Tarjeta 02: Mouse Wireless Precision --- -->
-                <article class="producto-card">
-                    <div class="producto-card__imagen-contenedor">
-                        <img src="https://xiaomistore.com.ar/2043-thickbox_default/mouse-inalambrico-xiaomi-wireless-mouse-lite.jpg"
-                            alt="Mouse Inalámbrico Precision" class="producto-card__imagen" loading="lazy">
-                    </div>
-                    <div class="producto-card__cuerpo">
-                        <span class="producto-card__categoria">Mouse</span>
-                        <h3 class="producto-card__titulo">Mouse Wireless Precision</h3>
-                        <div class="producto-card__precio-fila">
-                            <div class="producto-card__precio-bloque">
-                                <span class="producto-card__precio-antes">$58.000</span>
-                                <span class="producto-card__precio-ahora">$42.500</span>
-                            </div>
-                            <button type="button" class="btn btn--carrito"
-                                aria-label="Agregar Mouse Wireless Precision al carrito">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                                    fill="none" aria-hidden="true">
-                                    <path
-                                        d="M9.99995 13.25C9.58573 13.25 9.24995 13.5858 9.24995 14C9.24995 14.4142 9.58573 14.75 9.99995 14.75H13.9999C14.4142 14.75 14.7499 14.4142 14.7499 14C14.7499 13.5858 14.4142 13.25 13.9999 13.25H9.99995Z"
-                                        fill="currentColor" />
-                                    <path fill-rule="evenodd" clip-rule="evenodd"
-                                        d="M14.6645 2.32919C15.035 2.14395 15.4855 2.29412 15.6708 2.6646L17.4841 6.2912C17.9116 6.31294 18.3015 6.34614 18.6548 6.39687C19.7105 6.54845 20.5843 6.87432 21.2053 7.64247C21.8263 8.41062 21.9618 9.33329 21.8888 10.3973C21.8181 11.4285 21.5394 12.7289 21.191 14.3545L20.7396 16.4612C20.5047 17.5577 20.3141 18.4471 20.0743 19.1419C19.8244 19.866 19.4949 20.4614 18.9323 20.9163C18.3696 21.3711 17.7184 21.5685 16.958 21.6611C16.2284 21.75 15.3188 21.75 14.1974 21.75H9.80252C8.6812 21.75 7.77159 21.75 7.04196 21.6611C6.28159 21.5685 5.63033 21.3711 5.06769 20.9163C4.50505 20.4614 4.17561 19.866 3.92569 19.1419C3.68586 18.4471 3.49529 17.5577 3.26035 16.4612L2.80893 14.3546C2.46055 12.7289 2.18188 11.4285 2.11115 10.3973C2.03816 9.33329 2.17371 8.41062 2.7947 7.64247C3.41568 6.87432 4.28947 6.54845 5.34519 6.39687C5.69846 6.34615 6.08832 6.31294 6.51583 6.2912L8.32913 2.6646C8.51437 2.29412 8.96487 2.14395 9.33536 2.32919C9.70584 2.51443 9.85601 2.96494 9.67077 3.33542L8.21244 6.25207C8.576 6.25 8.95865 6.25001 9.36076 6.25001H14.6392C15.0412 6.25001 15.424 6.25 15.7875 6.25207L14.3291 3.33542C14.1439 2.96494 14.2941 2.51443 14.6645 2.32919ZM5.73206 7.85873L5.32913 8.6646C5.14388 9.03509 5.29405 9.48559 5.66454 9.67083C6.03502 9.85607 6.48553 9.70591 6.67077 9.33542L7.45802 7.76092C8.02842 7.75035 8.67786 7.75001 9.42191 7.75001H14.5781C15.3221 7.75001 15.9715 7.75035 16.5419 7.76092L17.3291 9.33542C17.5144 9.70591 17.9649 9.85607 18.3354 9.67083C18.7058 9.48559 18.856 9.03509 18.6708 8.6646L18.2678 7.85872C18.327 7.86588 18.3849 7.87351 18.4416 7.88164C19.3255 8.00855 19.7592 8.23967 20.0388 8.58549C20.3136 8.92548 20.4488 9.38794 20.3953 10.25H3.60471C3.55112 9.38794 3.68634 8.92548 3.9612 8.58549C4.24076 8.23967 4.67449 8.00855 5.55837 7.88164C5.61501 7.87351 5.67289 7.86588 5.73206 7.85873ZM4.28844 14.1C4.09145 13.1807 3.92663 12.409 3.80694 11.75H20.193C20.0733 12.409 19.9085 13.1807 19.7115 14.1L19.2829 16.1C19.0355 17.2546 18.8629 18.0541 18.6564 18.6525C18.4565 19.2314 18.2517 19.5376 17.9893 19.7498C17.7268 19.9619 17.3845 20.0981 16.7766 20.1721C16.1482 20.2487 15.3302 20.25 14.1495 20.25H9.85048C8.66972 20.25 7.85175 20.2487 7.22341 20.1721C6.61545 20.0981 6.27314 19.9619 6.01071 19.7498C5.74827 19.5376 5.54343 19.2314 5.3436 18.6525C5.13707 18.0541 4.96442 17.2546 4.71701 16.1L4.28844 14.1Z"
-                                        fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- --- Tarjeta 03: Headset Noise Cancelling --- -->
-                <article class="producto-card">
-                    <div class="producto-card__imagen-contenedor">
-                        <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=500&auto=format&fit=crop&q=75"
-                            alt="Headset Noise Cancelling" class="producto-card__imagen" loading="lazy">
-                    </div>
-                    <div class="producto-card__cuerpo">
-                        <span class="producto-card__categoria">Audio</span>
-                        <h3 class="producto-card__titulo">Headset Noise Cancelling</h3>
-                        <div class="producto-card__precio-fila">
-                            <div class="producto-card__precio-bloque">
-                                <span class="producto-card__precio-antes">$119.900</span>
-                                <span class="producto-card__precio-ahora">$89.900</span>
-                            </div>
-                            <button type="button" class="btn btn--carrito"
-                                aria-label="Agregar Headset Noise Cancelling al carrito">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                                    fill="none" aria-hidden="true">
-                                    <path
-                                        d="M9.99995 13.25C9.58573 13.25 9.24995 13.5858 9.24995 14C9.24995 14.4142 9.58573 14.75 9.99995 14.75H13.9999C14.4142 14.75 14.7499 14.4142 14.7499 14C14.7499 13.5858 14.4142 13.25 13.9999 13.25H9.99995Z"
-                                        fill="currentColor" />
-                                    <path fill-rule="evenodd" clip-rule="evenodd"
-                                        d="M14.6645 2.32919C15.035 2.14395 15.4855 2.29412 15.6708 2.6646L17.4841 6.2912C17.9116 6.31294 18.3015 6.34614 18.6548 6.39687C19.7105 6.54845 20.5843 6.87432 21.2053 7.64247C21.8263 8.41062 21.9618 9.33329 21.8888 10.3973C21.8181 11.4285 21.5394 12.7289 21.191 14.3545L20.7396 16.4612C20.5047 17.5577 20.3141 18.4471 20.0743 19.1419C19.8244 19.866 19.4949 20.4614 18.9323 20.9163C18.3696 21.3711 17.7184 21.5685 16.958 21.6611C16.2284 21.75 15.3188 21.75 14.1974 21.75H9.80252C8.6812 21.75 7.77159 21.75 7.04196 21.6611C6.28159 21.5685 5.63033 21.3711 5.06769 20.9163C4.50505 20.4614 4.17561 19.866 3.92569 19.1419C3.68586 18.4471 3.49529 17.5577 3.26035 16.4612L2.80893 14.3546C2.46055 12.7289 2.18188 11.4285 2.11115 10.3973C2.03816 9.33329 2.17371 8.41062 2.7947 7.64247C3.41568 6.87432 4.28947 6.54845 5.34519 6.39687C5.69846 6.34615 6.08832 6.31294 6.51583 6.2912L8.32913 2.6646C8.51437 2.29412 8.96487 2.14395 9.33536 2.32919C9.70584 2.51443 9.85601 2.96494 9.67077 3.33542L8.21244 6.25207C8.576 6.25 8.95865 6.25001 9.36076 6.25001H14.6392C15.0412 6.25001 15.424 6.25 15.7875 6.25207L14.3291 3.33542C14.1439 2.96494 14.2941 2.51443 14.6645 2.32919ZM5.73206 7.85873L5.32913 8.6646C5.14388 9.03509 5.29405 9.48559 5.66454 9.67083C6.03502 9.85607 6.48553 9.70591 6.67077 9.33542L7.45802 7.76092C8.02842 7.75035 8.67786 7.75001 9.42191 7.75001H14.5781C15.3221 7.75001 15.9715 7.75035 16.5419 7.76092L17.3291 9.33542C17.5144 9.70591 17.9649 9.85607 18.3354 9.67083C18.7058 9.48559 18.856 9.03509 18.6708 8.6646L18.2678 7.85872C18.327 7.86588 18.3849 7.87351 18.4416 7.88164C19.3255 8.00855 19.7592 8.23967 20.0388 8.58549C20.3136 8.92548 20.4488 9.38794 20.3953 10.25H3.60471C3.55112 9.38794 3.68634 8.92548 3.9612 8.58549C4.24076 8.23967 4.67449 8.00855 5.55837 7.88164C5.61501 7.87351 5.67289 7.86588 5.73206 7.85873ZM4.28844 14.1C4.09145 13.1807 3.92663 12.409 3.80694 11.75H20.193C20.0733 12.409 19.9085 13.1807 19.7115 14.1L19.2829 16.1C19.0355 17.2546 18.8629 18.0541 18.6564 18.6525C18.4565 19.2314 18.2517 19.5376 17.9893 19.7498C17.7268 19.9619 17.3845 20.0981 16.7766 20.1721C16.1482 20.2487 15.3302 20.25 14.1495 20.25H9.85048C8.66972 20.25 7.85175 20.2487 7.22341 20.1721C6.61545 20.0981 6.27314 19.9619 6.01071 19.7498C5.74827 19.5376 5.54343 19.2314 5.3436 18.6525C5.13707 18.0541 4.96442 17.2546 4.71701 16.1L4.28844 14.1Z"
-                                        fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- --- Tarjeta 04: Smartwatch Chrono X --- -->
-                <article class="producto-card">
-                    <div class="producto-card__imagen-contenedor">
-                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=75"
-                            alt="Smartwatch Chrono X Deportivo" class="producto-card__imagen" loading="lazy">
-                    </div>
-                    <div class="producto-card__cuerpo">
-                        <span class="producto-card__categoria">Wearables</span>
-                        <h3 class="producto-card__titulo">Smartwatch Chrono X</h3>
-                        <div class="producto-card__precio-fila">
-                            <div class="producto-card__precio-bloque">
-                                <span class="producto-card__precio-antes">$84.999</span>
-                                <span class="producto-card__precio-ahora">$64.999</span>
-                            </div>
-                            <button type="button" class="btn btn--carrito"
-                                aria-label="Agregar Smartwatch Chrono X al carrito">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                                    fill="none" aria-hidden="true">
-                                    <path
-                                        d="M9.99995 13.25C9.58573 13.25 9.24995 13.5858 9.24995 14C9.24995 14.4142 9.58573 14.75 9.99995 14.75H13.9999C14.4142 14.75 14.7499 14.4142 14.7499 14C14.7499 13.5858 14.4142 13.25 13.9999 13.25H9.99995Z"
-                                        fill="currentColor" />
-                                    <path fill-rule="evenodd" clip-rule="evenodd"
-                                        d="M14.6645 2.32919C15.035 2.14395 15.4855 2.29412 15.6708 2.6646L17.4841 6.2912C17.9116 6.31294 18.3015 6.34614 18.6548 6.39687C19.7105 6.54845 20.5843 6.87432 21.2053 7.64247C21.8263 8.41062 21.9618 9.33329 21.8888 10.3973C21.8181 11.4285 21.5394 12.7289 21.191 14.3545L20.7396 16.4612C20.5047 17.5577 20.3141 18.4471 20.0743 19.1419C19.8244 19.866 19.4949 20.4614 18.9323 20.9163C18.3696 21.3711 17.7184 21.5685 16.958 21.6611C16.2284 21.75 15.3188 21.75 14.1974 21.75H9.80252C8.6812 21.75 7.77159 21.75 7.04196 21.6611C6.28159 21.5685 5.63033 21.3711 5.06769 20.9163C4.50505 20.4614 4.17561 19.866 3.92569 19.1419C3.68586 18.4471 3.49529 17.5577 3.26035 16.4612L2.80893 14.3546C2.46055 12.7289 2.18188 11.4285 2.11115 10.3973C2.03816 9.33329 2.17371 8.41062 2.7947 7.64247C3.41568 6.87432 4.28947 6.54845 5.34519 6.39687C5.69846 6.34615 6.08832 6.31294 6.51583 6.2912L8.32913 2.6646C8.51437 2.29412 8.96487 2.14395 9.33536 2.32919C9.70584 2.51443 9.85601 2.96494 9.67077 3.33542L8.21244 6.25207C8.576 6.25 8.95865 6.25001 9.36076 6.25001H14.6392C15.0412 6.25001 15.424 6.25 15.7875 6.25207L14.3291 3.33542C14.1439 2.96494 14.2941 2.51443 14.6645 2.32919ZM5.73206 7.85873L5.32913 8.6646C5.14388 9.03509 5.29405 9.48559 5.66454 9.67083C6.03502 9.85607 6.48553 9.70591 6.67077 9.33542L7.45802 7.76092C8.02842 7.75035 8.67786 7.75001 9.42191 7.75001H14.5781C15.3221 7.75001 15.9715 7.75035 16.5419 7.76092L17.3291 9.33542C17.5144 9.70591 17.9649 9.85607 18.3354 9.67083C18.7058 9.48559 18.856 9.03509 18.6708 8.6646L18.2678 7.85872C18.327 7.86588 18.3849 7.87351 18.4416 7.88164C19.3255 8.00855 19.7592 8.23967 20.0388 8.58549C20.3136 8.92548 20.4488 9.38794 20.3953 10.25H3.60471C3.55112 9.38794 3.68634 8.92548 3.9612 8.58549C4.24076 8.23967 4.67449 8.00855 5.55837 7.88164C5.61501 7.87351 5.67289 7.86588 5.73206 7.85873ZM4.28844 14.1C4.09145 13.1807 3.92663 12.409 3.80694 11.75H20.193C20.0733 12.409 19.9085 13.1807 19.7115 14.1L19.2829 16.1C19.0355 17.2546 18.8629 18.0541 18.6564 18.6525C18.4565 19.2314 18.2517 19.5376 17.9893 19.7498C17.7268 19.9619 17.3845 20.0981 16.7766 20.1721C16.1482 20.2487 15.3302 20.25 14.1495 20.25H9.85048C8.66972 20.25 7.85175 20.2487 7.22341 20.1721C6.61545 20.0981 6.27314 19.9619 6.01071 19.7498C5.74827 19.5376 5.54343 19.2314 5.3436 18.6525C5.13707 18.0541 4.96442 17.2546 4.71701 16.1L4.28844 14.1Z"
-                                        fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                </article>
+            <!-- --- Contenedor dinámico: tarjetas renderizadas con Fetch API desde script.js --- -->
+            <div class="productos__contenedor-flex" id="lista-ofertas" aria-labelledby="titulo-ofertas" aria-busy="true">
+                <p class="estado-carga"><i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i> Cargando ofertas…</p>
             </div>
         </section>
 
@@ -309,26 +237,29 @@
                             mayores descuentos de la temporada y drops exclusivos.
                         </p>
 
-                        <form class="newsletter__form" action="#" method="POST">
+                        <form class="newsletter__form" id="form-newsletter" action="#" method="POST" novalidate>
                             <input type="email" class="newsletter__input" placeholder="Ingresa tu correo electrónico..."
-                                required aria-label="Correo electrónico para suscripción al newsletter">
+                                name="email" id="newsletter-email" autocomplete="email" required
+                                aria-label="Correo electrónico para suscripción al newsletter"
+                                aria-describedby="newsletter-mensaje">
                             <button type="submit" class="newsletter__btn">
                                 SUSCRIBIRSE
                             </button>
                         </form>
+                        <p class="newsletter__mensaje" id="newsletter-mensaje" aria-live="polite"></p>
 
                         <div class="newsletter__features">
                             <div class="newsletter__features-fila">
                                 <span class="newsletter__feature-pill">
-                                    <i class="fa-solid fa-tag"></i> 15% Off Primer Pedido
+                                    <i class="fa-solid fa-tag" aria-hidden="true"></i> 15% Off Primer Pedido
                                 </span>
                                 <span class="newsletter__feature-pill">
-                                    <i class="fa-solid fa-bolt"></i> Lanzamientos VIP
+                                    <i class="fa-solid fa-bolt" aria-hidden="true"></i> Lanzamientos VIP
                                 </span>
                             </div>
                             <div class="newsletter__features-fila">
                                 <span class="newsletter__feature-pill">
-                                    <i class="fa-solid fa-shield-halved"></i> Cero Spam
+                                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Cero Spam
                                 </span>
                             </div>
                         </div>
@@ -346,132 +277,15 @@
         <!-- --- 06. Sección Más Vendidos / Destacados --- -->
         <section id="destacados" class="seccion productos seccion--destacados">
             <div class="productos__header">
-                <h2 class="productos__titulo">Más Vendidos</h2>
-                <button type="button" class="productos__enlace-todos">
-                    Ver todos <i class="fa-solid fa-arrow-right"></i>
-                </button>
+                <h2 class="productos__titulo" id="titulo-destacados">Más Vendidos</h2>
+                <a href="pages/productos.html" class="productos__enlace-todos">
+                    Ver todos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
             </div>
 
-            <div class="productos__contenedor-flex">
-                <!-- --- Tarjeta 01: Apple MacBook Pro 16 M3 Max --- -->
-                <article class="producto-card">
-                    <div class="producto-card__imagen-contenedor">
-                        <img src="img/destacado_macbook.png" alt="Apple MacBook Pro 16 M3 Max"
-                            class="producto-card__imagen" loading="lazy">
-                    </div>
-                    <div class="producto-card__cuerpo">
-                        <span class="producto-card__categoria">Laptops</span>
-                        <h3 class="producto-card__titulo">MacBook Pro 16" M3 Max</h3>
-                        <div class="producto-card__precio-fila">
-                            <div class="producto-card__precio-bloque">
-                                <span class="producto-card__precio-antes">$3.499.999</span>
-                                <span class="producto-card__precio-ahora">$2.899.999</span>
-                            </div>
-                            <button type="button" class="btn btn--carrito"
-                                aria-label="Agregar MacBook Pro 16 al carrito">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                                    fill="none" aria-hidden="true">
-                                    <path
-                                        d="M9.99995 13.25C9.58573 13.25 9.24995 13.5858 9.24995 14C9.24995 14.4142 9.58573 14.75 9.99995 14.75H13.9999C14.4142 14.75 14.7499 14.4142 14.7499 14C14.7499 13.5858 14.4142 13.25 13.9999 13.25H9.99995Z"
-                                        fill="currentColor" />
-                                    <path fill-rule="evenodd" clip-rule="evenodd"
-                                        d="M14.6645 2.32919C15.035 2.14395 15.4855 2.29412 15.6708 2.6646L17.4841 6.2912C17.9116 6.31294 18.3015 6.34614 18.6548 6.39687C19.7105 6.54845 20.5843 6.87432 21.2053 7.64247C21.8263 8.41062 21.9618 9.33329 21.8888 10.3973C21.8181 11.4285 21.5394 12.7289 21.191 14.3545L20.7396 16.4612C20.5047 17.5577 20.3141 18.4471 20.0743 19.1419C19.8244 19.866 19.4949 20.4614 18.9323 20.9163C18.3696 21.3711 17.7184 21.5685 16.958 21.6611C16.2284 21.75 15.3188 21.75 14.1974 21.75H9.80252C8.6812 21.75 7.77159 21.75 7.04196 21.6611C6.28159 21.5685 5.63033 21.3711 5.06769 20.9163C4.50505 20.4614 4.17561 19.866 3.92569 19.1419C3.68586 18.4471 3.49529 17.5577 3.26035 16.4612L2.80893 14.3546C2.46055 12.7289 2.18188 11.4285 2.11115 10.3973C2.03816 9.33329 2.17371 8.41062 2.7947 7.64247C3.41568 6.87432 4.28947 6.54845 5.34519 6.39687C5.69846 6.34615 6.08832 6.31294 6.51583 6.2912L8.32913 2.6646C8.51437 2.29412 8.96487 2.14395 9.33536 2.32919C9.70584 2.51443 9.85601 2.96494 9.67077 3.33542L8.21244 6.25207C8.576 6.25 8.95865 6.25001 9.36076 6.25001H14.6392C15.0412 6.25001 15.424 6.25 15.7875 6.25207L14.3291 3.33542C14.1439 2.96494 14.2941 2.51443 14.6645 2.32919ZM5.73206 7.85873L5.32913 8.6646C5.14388 9.03509 5.29405 9.48559 5.66454 9.67083C6.03502 9.85607 6.48553 9.70591 6.67077 9.33542L7.45802 7.76092C8.02842 7.75035 8.67786 7.75001 9.42191 7.75001H14.5781C15.3221 7.75001 15.9715 7.75035 16.5419 7.76092L17.3291 9.33542C17.5144 9.70591 17.9649 9.85607 18.3354 9.67083C18.7058 9.48559 18.856 9.03509 18.6708 8.6646L18.2678 7.85872C18.327 7.86588 18.3849 7.87351 18.4416 7.88164C19.3255 8.00855 19.7592 8.23967 20.0388 8.58549C20.3136 8.92548 20.4488 9.38794 20.3953 10.25H3.60471C3.55112 9.38794 3.68634 8.92548 3.9612 8.58549C4.24076 8.23967 4.67449 8.00855 5.55837 7.88164C5.61501 7.87351 5.67289 7.86588 5.73206 7.85873ZM4.28844 14.1C4.09145 13.1807 3.92663 12.409 3.80694 11.75H20.193C20.0733 12.409 19.9085 13.1807 19.7115 14.1L19.2829 16.1C19.0355 17.2546 18.8629 18.0541 18.6564 18.6525C18.4565 19.2314 18.2517 19.5376 17.9893 19.7498C17.7268 19.9619 17.3845 20.0981 16.7766 20.1721C16.1482 20.2487 15.3302 20.25 14.1495 20.25H9.85048C8.66972 20.25 7.85175 20.2487 7.22341 20.1721C6.61545 20.0981 6.27314 19.9619 6.01071 19.7498C5.74827 19.5376 5.54343 19.2314 5.3436 18.6525C5.13707 18.0541 4.96442 17.2546 4.71701 16.1L4.28844 14.1Z"
-                                        fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- --- Tarjeta 02: Smartphone Titanium Ultra Pro --- -->
-                <article class="producto-card">
-                    <div class="producto-card__imagen-contenedor">
-                        <img src="img/destacado_celular.png" alt="Smartphone Titanium Ultra Pro"
-                            class="producto-card__imagen" loading="lazy">
-                    </div>
-                    <div class="producto-card__cuerpo">
-                        <span class="producto-card__categoria">Smartphones</span>
-                        <h3 class="producto-card__titulo">Smartphone Titanium Ultra</h3>
-                        <div class="producto-card__precio-fila">
-                            <div class="producto-card__precio-bloque">
-                                <span class="producto-card__precio-antes">$1.650.000</span>
-                                <span class="producto-card__precio-ahora">$1.399.999</span>
-                            </div>
-                            <button type="button" class="btn btn--carrito"
-                                aria-label="Agregar Smartphone Titanium Ultra al carrito">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                                    fill="none" aria-hidden="true">
-                                    <path
-                                        d="M9.99995 13.25C9.58573 13.25 9.24995 13.5858 9.24995 14C9.24995 14.4142 9.58573 14.75 9.99995 14.75H13.9999C14.4142 14.75 14.7499 14.4142 14.7499 14C14.7499 13.5858 14.4142 13.25 13.9999 13.25H9.99995Z"
-                                        fill="currentColor" />
-                                    <path fill-rule="evenodd" clip-rule="evenodd"
-                                        d="M14.6645 2.32919C15.035 2.14395 15.4855 2.29412 15.6708 2.6646L17.4841 6.2912C17.9116 6.31294 18.3015 6.34614 18.6548 6.39687C19.7105 6.54845 20.5843 6.87432 21.2053 7.64247C21.8263 8.41062 21.9618 9.33329 21.8888 10.3973C21.8181 11.4285 21.5394 12.7289 21.191 14.3545L20.7396 16.4612C20.5047 17.5577 20.3141 18.4471 20.0743 19.1419C19.8244 19.866 19.4949 20.4614 18.9323 20.9163C18.3696 21.3711 17.7184 21.5685 16.958 21.6611C16.2284 21.75 15.3188 21.75 14.1974 21.75H9.80252C8.6812 21.75 7.77159 21.75 7.04196 21.6611C6.28159 21.5685 5.63033 21.3711 5.06769 20.9163C4.50505 20.4614 4.17561 19.866 3.92569 19.1419C3.68586 18.4471 3.49529 17.5577 3.26035 16.4612L2.80893 14.3546C2.46055 12.7289 2.18188 11.4285 2.11115 10.3973C2.03816 9.33329 2.17371 8.41062 2.7947 7.64247C3.41568 6.87432 4.28947 6.54845 5.34519 6.39687C5.69846 6.34615 6.08832 6.31294 6.51583 6.2912L8.32913 2.6646C8.51437 2.29412 8.96487 2.14395 9.33536 2.32919C9.70584 2.51443 9.85601 2.96494 9.67077 3.33542L8.21244 6.25207C8.576 6.25 8.95865 6.25001 9.36076 6.25001H14.6392C15.0412 6.25001 15.424 6.25 15.7875 6.25207L14.3291 3.33542C14.1439 2.96494 14.2941 2.51443 14.6645 2.32919ZM5.73206 7.85873L5.32913 8.6646C5.14388 9.03509 5.29405 9.48559 5.66454 9.67083C6.03502 9.85607 6.48553 9.70591 6.67077 9.33542L7.45802 7.76092C8.02842 7.75035 8.67786 7.75001 9.42191 7.75001H14.5781C15.3221 7.75001 15.9715 7.75035 16.5419 7.76092L17.3291 9.33542C17.5144 9.70591 17.9649 9.85607 18.3354 9.67083C18.7058 9.48559 18.856 9.03509 18.6708 8.6646L18.2678 7.85872C18.327 7.86588 18.3849 7.87351 18.4416 7.88164C19.3255 8.00855 19.7592 8.23967 20.0388 8.58549C20.3136 8.92548 20.4488 9.38794 20.3953 10.25H3.60471C3.55112 9.38794 3.68634 8.92548 3.9612 8.58549C4.24076 8.23967 4.67449 8.00855 5.55837 7.88164C5.61501 7.87351 5.67289 7.86588 5.73206 7.85873ZM4.28844 14.1C4.09145 13.1807 3.92663 12.409 3.80694 11.75H20.193C20.0733 12.409 19.9085 13.1807 19.7115 14.1L19.2829 16.1C19.0355 17.2546 18.8629 18.0541 18.6564 18.6525C18.4565 19.2314 18.2517 19.5376 17.9893 19.7498C17.7268 19.9619 17.3845 20.0981 16.7766 20.1721C16.1482 20.2487 15.3302 20.25 14.1495 20.25H9.85048C8.66972 20.25 7.85175 20.2487 7.22341 20.1721C6.61545 20.0981 6.27314 19.9619 6.01071 19.7498C5.74827 19.5376 5.54343 19.2314 5.3436 18.6525C5.13707 18.0541 4.96442 17.2546 4.71701 16.1L4.28844 14.1Z"
-                                        fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- --- Tarjeta 03: Auriculares Wireless Studio Pro ANC --- -->
-                <article class="producto-card">
-                    <div class="producto-card__imagen-contenedor">
-                        <img src="img/destacado_headphones.png" alt="Auriculares Wireless Studio Pro ANC"
-                            class="producto-card__imagen" loading="lazy">
-                    </div>
-                    <div class="producto-card__cuerpo">
-                        <span class="producto-card__categoria">Audio</span>
-                        <h3 class="producto-card__titulo">Auriculares Wireless Studio Pro</h3>
-                        <div class="producto-card__precio-fila">
-                            <div class="producto-card__precio-bloque">
-                                <span class="producto-card__precio-antes">$280.000</span>
-                                <span class="producto-card__precio-ahora">$219.999</span>
-                            </div>
-                            <button type="button" class="btn btn--carrito"
-                                aria-label="Agregar Auriculares Wireless Studio Pro al carrito">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                                    fill="none" aria-hidden="true">
-                                    <path
-                                        d="M9.99995 13.25C9.58573 13.25 9.24995 13.5858 9.24995 14C9.24995 14.4142 9.58573 14.75 9.99995 14.75H13.9999C14.4142 14.75 14.7499 14.4142 14.7499 14C14.7499 13.5858 14.4142 13.25 13.9999 13.25H9.99995Z"
-                                        fill="currentColor" />
-                                    <path fill-rule="evenodd" clip-rule="evenodd"
-                                        d="M14.6645 2.32919C15.035 2.14395 15.4855 2.29412 15.6708 2.6646L17.4841 6.2912C17.9116 6.31294 18.3015 6.34614 18.6548 6.39687C19.7105 6.54845 20.5843 6.87432 21.2053 7.64247C21.8263 8.41062 21.9618 9.33329 21.8888 10.3973C21.8181 11.4285 21.5394 12.7289 21.191 14.3545L20.7396 16.4612C20.5047 17.5577 20.3141 18.4471 20.0743 19.1419C19.8244 19.866 19.4949 20.4614 18.9323 20.9163C18.3696 21.3711 17.7184 21.5685 16.958 21.6611C16.2284 21.75 15.3188 21.75 14.1974 21.75H9.80252C8.6812 21.75 7.77159 21.75 7.04196 21.6611C6.28159 21.5685 5.63033 21.3711 5.06769 20.9163C4.50505 20.4614 4.17561 19.866 3.92569 19.1419C3.68586 18.4471 3.49529 17.5577 3.26035 16.4612L2.80893 14.3546C2.46055 12.7289 2.18188 11.4285 2.11115 10.3973C2.03816 9.33329 2.17371 8.41062 2.7947 7.64247C3.41568 6.87432 4.28947 6.54845 5.34519 6.39687C5.69846 6.34615 6.08832 6.31294 6.51583 6.2912L8.32913 2.6646C8.51437 2.29412 8.96487 2.14395 9.33536 2.32919C9.70584 2.51443 9.85601 2.96494 9.67077 3.33542L8.21244 6.25207C8.576 6.25 8.95865 6.25001 9.36076 6.25001H14.6392C15.0412 6.25001 15.424 6.25 15.7875 6.25207L14.3291 3.33542C14.1439 2.96494 14.2941 2.51443 14.6645 2.32919ZM5.73206 7.85873L5.32913 8.6646C5.14388 9.03509 5.29405 9.48559 5.66454 9.67083C6.03502 9.85607 6.48553 9.70591 6.67077 9.33542L7.45802 7.76092C8.02842 7.75035 8.67786 7.75001 9.42191 7.75001H14.5781C15.3221 7.75001 15.9715 7.75035 16.5419 7.76092L17.3291 9.33542C17.5144 9.70591 17.9649 9.85607 18.3354 9.67083C18.7058 9.48559 18.856 9.03509 18.6708 8.6646L18.2678 7.85872C18.327 7.86588 18.3849 7.87351 18.4416 7.88164C19.3255 8.00855 19.7592 8.23967 20.0388 8.58549C20.3136 8.92548 20.4488 9.38794 20.3953 10.25H3.60471C3.55112 9.38794 3.68634 8.92548 3.9612 8.58549C4.24076 8.23967 4.67449 8.00855 5.55837 7.88164C5.61501 7.87351 5.67289 7.86588 5.73206 7.85873ZM4.28844 14.1C4.09145 13.1807 3.92663 12.409 3.80694 11.75H20.193C20.0733 12.409 19.9085 13.1807 19.7115 14.1L19.2829 16.1C19.0355 17.2546 18.8629 18.0541 18.6564 18.6525C18.4565 19.2314 18.2517 19.5376 17.9893 19.7498C17.7268 19.9619 17.3845 20.0981 16.7766 20.1721C16.1482 20.2487 15.3302 20.25 14.1495 20.25H9.85048C8.66972 20.25 7.85175 20.2487 7.22341 20.1721C6.61545 20.0981 6.27314 19.9619 6.01071 19.7498C5.74827 19.5376 5.54343 19.2314 5.3436 18.6525C5.13707 18.0541 4.96442 17.2546 4.71701 16.1L4.28844 14.1Z"
-                                        fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- --- Tarjeta 04: Parlante Portátil Pequeño JBL Clip Pro --- -->
-                <article class="producto-card">
-                    <div class="producto-card__imagen-contenedor">
-                        <img src="img/destacado_jbl.png" alt="Parlante Portátil Pequeño JBL Clip Pro"
-                            class="producto-card__imagen" loading="lazy">
-                    </div>
-                    <div class="producto-card__cuerpo">
-                        <span class="producto-card__categoria">Audio</span>
-                        <h3 class="producto-card__titulo">Parlante Portátil JBL Mini Clip</h3>
-                        <div class="producto-card__precio-fila">
-                            <div class="producto-card__precio-bloque">
-                                <span class="producto-card__precio-antes">$98.000</span>
-                                <span class="producto-card__precio-ahora">$79.999</span>
-                            </div>
-                            <button type="button" class="btn btn--carrito"
-                                aria-label="Agregar Parlante Portátil JBL Mini Clip al carrito">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                                    fill="none" aria-hidden="true">
-                                    <path
-                                        d="M9.99995 13.25C9.58573 13.25 9.24995 13.5858 9.24995 14C9.24995 14.4142 9.58573 14.75 9.99995 14.75H13.9999C14.4142 14.75 14.7499 14.4142 14.7499 14C14.7499 13.5858 14.4142 13.25 13.9999 13.25H9.99995Z"
-                                        fill="currentColor" />
-                                    <path fill-rule="evenodd" clip-rule="evenodd"
-                                        d="M14.6645 2.32919C15.035 2.14395 15.4855 2.29412 15.6708 2.6646L17.4841 6.2912C17.9116 6.31294 18.3015 6.34614 18.6548 6.39687C19.7105 6.54845 20.5843 6.87432 21.2053 7.64247C21.8263 8.41062 21.9618 9.33329 21.8888 10.3973C21.8181 11.4285 21.5394 12.7289 21.191 14.3545L20.7396 16.4612C20.5047 17.5577 20.3141 18.4471 20.0743 19.1419C19.8244 19.866 19.4949 20.4614 18.9323 20.9163C18.3696 21.3711 17.7184 21.5685 16.958 21.6611C16.2284 21.75 15.3188 21.75 14.1974 21.75H9.80252C8.6812 21.75 7.77159 21.75 7.04196 21.6611C6.28159 21.5685 5.63033 21.3711 5.06769 20.9163C4.50505 20.4614 4.17561 19.866 3.92569 19.1419C3.68586 18.4471 3.49529 17.5577 3.26035 16.4612L2.80893 14.3546C2.46055 12.7289 2.18188 11.4285 2.11115 10.3973C2.03816 9.33329 2.17371 8.41062 2.7947 7.64247C3.41568 6.87432 4.28947 6.54845 5.34519 6.39687C5.69846 6.34615 6.08832 6.31294 6.51583 6.2912L8.32913 2.6646C8.51437 2.29412 8.96487 2.14395 9.33536 2.32919C9.70584 2.51443 9.85601 2.96494 9.67077 3.33542L8.21244 6.25207C8.576 6.25 8.95865 6.25001 9.36076 6.25001H14.6392C15.0412 6.25001 15.424 6.25 15.7875 6.25207L14.3291 3.33542C14.1439 2.96494 14.2941 2.51443 14.6645 2.32919ZM5.73206 7.85873L5.32913 8.6646C5.14388 9.03509 5.29405 9.48559 5.66454 9.67083C6.03502 9.85607 6.48553 9.70591 6.67077 9.33542L7.45802 7.76092C8.02842 7.75035 8.67786 7.75001 9.42191 7.75001H14.5781C15.3221 7.75001 15.9715 7.75035 16.5419 7.76092L17.3291 9.33542C17.5144 9.70591 17.9649 9.85607 18.3354 9.67083C18.7058 9.48559 18.856 9.03509 18.6708 8.6646L18.2678 7.85872C18.327 7.86588 18.3849 7.87351 18.4416 7.88164C19.3255 8.00855 19.7592 8.23967 20.0388 8.58549C20.3136 8.92548 20.4488 9.38794 20.3953 10.25H3.60471C3.55112 9.38794 3.68634 8.92548 3.9612 8.58549C4.24076 8.23967 4.67449 8.00855 5.55837 7.88164C5.61501 7.87351 5.67289 7.86588 5.73206 7.85873ZM4.28844 14.1C4.09145 13.1807 3.92663 12.409 3.80694 11.75H20.193C20.0733 12.409 19.9085 13.1807 19.7115 14.1L19.2829 16.1C19.0355 17.2546 18.8629 18.0541 18.6564 18.6525C18.4565 19.2314 18.2517 19.5376 17.9893 19.7498C17.7268 19.9619 17.3845 20.0981 16.7766 20.1721C16.1482 20.2487 15.3302 20.25 14.1495 20.25H9.85048C8.66972 20.25 7.85175 20.2487 7.22341 20.1721C6.61545 20.0981 6.27314 19.9619 6.01071 19.7498C5.74827 19.5376 5.54343 19.2314 5.3436 18.6525C5.13707 18.0541 4.96442 17.2546 4.71701 16.1L4.28844 14.1Z"
-                                        fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                </article>
+            <!-- --- Contenedor dinámico: productos mejor calificados (Fetch API) --- -->
+            <div class="productos__contenedor-flex" id="lista-destacados" aria-labelledby="titulo-destacados" aria-busy="true">
+                <p class="estado-carga"><i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i> Cargando productos destacados…</p>
             </div>
         </section>
 
@@ -545,12 +359,12 @@
                 <!-- --- Testimonio 01: Martín Gómez (Senior Frontend Engineer) --- -->
                 <article class="testimonio-card">
                     <div class="testimonio-card__cabecera">
-                        <div class="testimonio-card__estrellas" aria-label="Calificación: 5 de 5 estrellas">
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
+                        <div class="testimonio-card__estrellas" role="img" aria-label="Calificación: 5 de 5 estrellas">
+                            <i class="fa-solid fa-star" aria-hidden="true"></i>
+                            <i class="fa-solid fa-star" aria-hidden="true"></i>
+                            <i class="fa-solid fa-star" aria-hidden="true"></i>
+                            <i class="fa-solid fa-star" aria-hidden="true"></i>
+                            <i class="fa-solid fa-star" aria-hidden="true"></i>
                         </div>
                     </div>
                     <blockquote class="testimonio-card__cita">
@@ -573,12 +387,12 @@
                 <!-- --- Testimonio 02: Sofía Valenzuela (Product & UI Designer) --- -->
                 <article class="testimonio-card">
                     <div class="testimonio-card__cabecera">
-                        <div class="testimonio-card__estrellas" aria-label="Calificación: 5 de 5 estrellas">
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
+                        <div class="testimonio-card__estrellas" role="img" aria-label="Calificación: 5 de 5 estrellas">
+                            <i class="fa-solid fa-star" aria-hidden="true"></i>
+                            <i class="fa-solid fa-star" aria-hidden="true"></i>
+                            <i class="fa-solid fa-star" aria-hidden="true"></i>
+                            <i class="fa-solid fa-star" aria-hidden="true"></i>
+                            <i class="fa-solid fa-star" aria-hidden="true"></i>
                         </div>
                     </div>
                     <blockquote class="testimonio-card__cita">
@@ -601,12 +415,12 @@
                 <!-- --- Testimonio 03: Lucas Benítez (Full Stack Dev & Creator) --- -->
                 <article class="testimonio-card">
                     <div class="testimonio-card__cabecera">
-                        <div class="testimonio-card__estrellas" aria-label="Calificación: 5 de 5 estrellas">
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
-                            <i class="fa-solid fa-star"></i>
+                        <div class="testimonio-card__estrellas" role="img" aria-label="Calificación: 5 de 5 estrellas">
+                            <i class="fa-solid fa-star" aria-hidden="true"></i>
+                            <i class="fa-solid fa-star" aria-hidden="true"></i>
+                            <i class="fa-solid fa-star" aria-hidden="true"></i>
+                            <i class="fa-solid fa-star" aria-hidden="true"></i>
+                            <i class="fa-solid fa-star" aria-hidden="true"></i>
                         </div>
                     </div>
                     <blockquote class="testimonio-card__cita">
@@ -635,7 +449,7 @@
         <div class="footer__contenedor">
             <div class="footer__columna-marca">
                 <div class="footer__logo">
-                    <i class="fa-solid fa-laptop-code"></i>
+                    <i class="fa-solid fa-laptop-code" aria-hidden="true"></i>
                     <span>TechLab<strong>.</strong></span>
                 </div>
                 <p class="footer__texto">
@@ -658,12 +472,9 @@
             <div class="footer__columna-redes">
                 <span class="footer__titulo-columna">Comunidad</span>
                 <div class="footer__redes">
-                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i
-                            class="fa-brands fa-github"></i></a>
-                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i
-                            class="fa-brands fa-linkedin-in"></i></a>
-                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i
-                            class="fa-brands fa-instagram"></i></a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
                 </div>
             </div>
         </div>
@@ -671,6 +482,47 @@
             <p>© 2026 TechLab Store. Todos los derechos reservados.</p>
         </div>
     </footer>
+
+    <!-- --- Carrito de Compras (Panel lateral dinámico gestionado desde script.js) --- -->
+    <div class="carrito-overlay" id="carrito-overlay" hidden></div>
+    <aside class="carrito" id="carrito" role="dialog" aria-modal="true" aria-labelledby="carrito-titulo" hidden>
+        <div class="carrito__header">
+            <h2 id="carrito-titulo" class="carrito__titulo">Tu carrito</h2>
+            <button type="button" class="carrito__cerrar" id="btn-cerrar-carrito" aria-label="Cerrar carrito">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <!-- --- Subcomponente: Lista de productos agregados --- -->
+        <ul class="carrito__lista" id="carrito-lista" aria-label="Productos en el carrito"></ul>
+
+        <!-- --- Subcomponente: Estado vacío --- -->
+        <div class="carrito__vacio" id="carrito-vacio">
+            <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+            <p>Tu carrito está vacío.</p>
+        </div>
+
+        <!-- --- Subcomponente: Resumen, total y acciones de compra --- -->
+        <div class="carrito__footer" id="carrito-footer">
+            <div class="carrito__resumen">
+                <span>Productos</span>
+                <span id="carrito-cantidad">0</span>
+            </div>
+            <div class="carrito__resumen carrito__resumen--total">
+                <span>Total</span>
+                <strong id="carrito-total" aria-live="polite">US$ 0,00</strong>
+            </div>
+            <button type="button" class="btn btn--destacado carrito__comprar" id="btn-comprar">
+                Finalizar compra
+            </button>
+            <button type="button" class="carrito__vaciar" id="btn-vaciar">
+                <i class="fa-solid fa-trash-can" aria-hidden="true"></i> Vaciar carrito
+            </button>
+        </div>
+    </aside>
+
+    <!-- --- Mensajes emergentes (toast) para notificar acciones al usuario --- -->
+    <div class="toast-contenedor" id="toast-contenedor" role="status" aria-live="polite"></div>
 
 </body>
 

@@ -163,6 +163,62 @@
     transform: translateX(4px);
 }
 
+/* --- Subcomponente: Texto introductorio --- */
+.contacto__intro {
+    margin: -1.25rem 0 1.75rem;
+    color: var(--color-texto-suave);
+    font-size: 0.95rem;
+}
+
+/* --- Validación con JavaScript: estados de los campos y mensajes de error --- */
+.campo__error {
+    min-height: 1.2em;
+    margin-top: 0.35rem;
+    padding-left: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #dc2626;
+}
+
+.campo__input--pill.campo--invalido,
+.campo__textarea.campo--invalido {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
+}
+
+.campo__input--pill.campo--valido,
+.campo__textarea.campo--valido {
+    border-color: #16a34a;
+}
+
+.btn--contacto-pill:disabled {
+    opacity: 0.7;
+    cursor: wait;
+    transform: none;
+}
+
+/* --- Mensaje de estado del envío (éxito / error) --- */
+.formulario-contacto__estado:empty {
+    display: none;
+}
+
+.formulario-contacto__estado {
+    padding: 0.9rem 1.25rem;
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.formulario-contacto__estado--exito {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.formulario-contacto__estado--error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
 /* --- 03. Diseño Responsivo (Media Queries - Contacto) --- */
 /* --- Breakpoint: Tablets y Pantallas Medianas (<= 992px) --- */
 @media (max-width: 992px) {

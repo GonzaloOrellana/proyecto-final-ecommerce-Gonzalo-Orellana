@@ -1,21 +1,25 @@
-# TechLab Store - Pre-Entrega Front-End JS
+# TechLab Store - Proyecto Final Front-End JS
 
 **Curso:** Front-End JS  
 **Institución:** Talento Tech (Agencia de Habilidades para el Futuro - Buenos Aires Ciudad)  
 **Estudiante:** Gonzalo Orellana  
-**Instancia:** Pre-Entrega de Proyecto (Clases 01 a 07 - HTML5 & CSS3)  
+**Instancia:** Proyecto Final (HTML5, CSS3 y JavaScript)  
 **Demo en Vivo (GitHub Pages):** [https://gonzaloorellana.github.io/proyecto-final-ecommerce-Gonzalo-Orellana/](https://gonzaloorellana.github.io/proyecto-final-ecommerce-Gonzalo-Orellana/)
 
 ---
 
-## 📌 Propósito y Arquitectura del Sitio
+## 📌 Propósito del Sitio
 
-TechLab Store es una plataforma web desarrollada como e-commerce y catálogo de periféricos y accesorios informáticos orientados a desarrolladores y estudiantes de programación.
+TechLab Store es una tienda online (e-commerce) de laptops, smartphones, tablets y accesorios tecnológicos orientada a desarrolladores y estudiantes de programación.
 
-El proyecto está diseñado bajo una arquitectura **multi-página** (no landing page de scroll único), cumpliendo estrictamente con la consigna de cursada:
-- **`index.html`**: Página principal con hero, vitrina de categorías, grandes descuentos, novedades, newsletter y testimonios.
-- **`pages/productos.html`**: Catálogo completo de productos con sistema de filtrado nativo por categorías (100% HTML5 y CSS3 puro con Flexbox).
-- **`pages/contacto.html`**: Página dedicada con formulario de contacto funcional conectado a Formspree.
+El sitio obtiene los productos en tiempo real desde una **API REST**, los muestra en tarjetas y permite al usuario:
+
+- Explorar el catálogo completo, filtrarlo por categoría, buscar por nombre o marca y ordenarlo por precio, calificación o descuento.
+- Agregar productos al **carrito de compras**, modificar cantidades, eliminarlos o vaciar el carrito.
+- Ver en tiempo real el **contador de productos** y el **total de la compra**.
+- **Simular una compra**, que genera un número de pedido y vacía el carrito.
+- Conservar el carrito al recargar o cerrar la página gracias a `localStorage`.
+- Enviar consultas mediante un **formulario de contacto** validado con JavaScript y procesado por Formspree.
 
 ---
 
@@ -24,40 +28,62 @@ El proyecto está diseñado bajo una arquitectura **multi-página** (no landing 
 ```text
 proyecto-final-ecommerce-Gonzalo-Orellana/
 │
-├── index.html              # Página de inicio / tienda principal
+├── index.html              # Inicio: hero, categorías, ofertas y más vendidos (API), newsletter, novedades y reseñas
 ├── README.md               # Documentación del proyecto
 │
-├── pages/                  # Subpáginas del sitio (Arquitectura Multi-Página)
-│   ├── productos.html      # Catálogo completo con filtro por categorías
-│   └── contacto.html       # Formulario de contacto dedicado
+├── pages/
+│   ├── productos.html      # Catálogo completo con búsqueda, filtros y orden (API)
+│   └── contacto.html       # Formulario de contacto (Formspree + validación JS)
 │
-├── css/                    # Hojas de estilo externas
-│   ├── styles.css          # Estilos globales, layout, header, footer y componentes
-│   ├── productos.css       # Estilos específicos del banner y filtros de productos
-│   └── contacto.css        # Estilos específicos de la página de contacto
+├── css/
+│   ├── styles.css          # Estilos globales, componentes, carrito, toasts y media queries
+│   ├── productos.css       # Estilos del banner y las herramientas del catálogo
+│   └── contacto.css        # Estilos del formulario, validación y media queries de contacto
 │
-└── img/                    # Activos visuales y multimedia
+├── js/
+│   └── script.js           # Toda la interactividad: Fetch API, carrito, validaciones
+│
+└── img/                    # Imágenes del sitio
 ```
 
 ---
 
-## 🛠️ Tecnologías y Criterios Técnicos
+## 🛠️ Tecnologías y Funcionalidades
 
-1. **HTML5 Semántico (100% puro, sin JavaScript):**
-   - Etiquetas semánticas: `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<blockquote>`, `<footer>`.
-   - Cero scripts o librerías dinámicas (cumplimiento estricto con el alcance de la etapa HTML/CSS).
-   - Formulario de contacto con campos tipados y validación nativa (`required`, `type="email"`, etc.).
+### HTML5 semántico
+- Etiquetas `header`, `nav`, `main`, `section`, `article`, `aside`, `blockquote` y `footer`.
+- Lista de navegación desordenada (`ul`) con enlaces internos a las secciones (Inicio, Ofertas, Reseñas) y a las páginas de Productos y Contacto.
+- Contenido multimedia: imágenes de producto, banners, avatares e íconos.
 
-2. **CSS3 Modular y Moderno:**
-   - Hoja de estilos externa enlazada mediante `<link rel="stylesheet">`.
-   - Cero estilos inline (`style=""`) y cero bloques `<style>`.
-   - **Flexbox:** Distribución flexible para header, barras de navegación y tarjetas de productos (`display: flex`, `flex-wrap: wrap`, `gap`).
-   - **CSS Grid:** Grillas responsivas para categorías y testimonios (`display: grid`, `repeat(auto-fit, minmax(...))`).
-   - Diseño completamente responsivo mediante Media Queries.
+### CSS3
+- Hojas de estilo externas, tipografías de **Google Fonts** (Michroma, Plus Jakarta Sans, DM Sans) e íconos de **Font Awesome**.
+- Fondos con colores, imágenes y degradados (`linear-gradient`).
+- **Flexbox** para las tarjetas de productos, el header y el panel del carrito.
+- **CSS Grid** para la sección de reseñas y la grilla de categorías.
+- **Media Queries** para adaptar el sitio (incluida la sección de contacto) a tablets y celulares.
 
-3. **Recursos y Tipografía:**
-   - **Google Fonts:** Tipografía futurista *Michroma* para títulos y marcas, combinada con *Plus Jakarta Sans* y *DM Sans* para legibilidad óptima.
-   - **Font Awesome:** Íconos vectoriales para elementos de interfaz.
-   - **Formspree:** Endpoint POST para recepción de correos desde `pages/contacto.html` sin backend.
+### JavaScript (`js/script.js`)
+- **Fetch API + async/await** para consumir la API REST [DummyJSON](https://dummyjson.com/docs/products) (categorías laptops, smartphones, tablets y accesorios), con estado de carga y botón de reintento ante errores.
+- **Manipulación del DOM** para generar las tarjetas (imagen, título, categoría, calificación y precio), los filtros y la lista del carrito.
+- **Carrito dinámico**: agregar, sumar/restar o escribir la cantidad, eliminar, vaciar, contador en el header y total actualizado automáticamente.
+- **Persistencia** con `localStorage` (y sincronización entre pestañas).
+- **Simulación de compra** con número de pedido y resumen.
+- **Validación del formulario de contacto**: campos obligatorios, largo mínimo y formato de correo, con mensajes de error por campo. El envío se realiza a **Formspree** con `fetch` y se informa el resultado al usuario.
+- Validación del correo del newsletter y mensajes emergentes (toasts) para cada acción.
+
+### SEO y accesibilidad
+- Metaetiquetas `description`, `keywords`, `author`, `robots`, `theme-color`, `canonical` y Open Graph en cada página.
+- Enlace "Saltar al contenido principal", foco visible al navegar con teclado, `aria-label`, `aria-live`, `aria-current`, `aria-pressed` e `aria-invalid`.
+- El carrito funciona como diálogo accesible: se cierra con `Escape`, mantiene el foco dentro mientras está abierto y lo devuelve al botón que lo abrió.
+- Respeta la preferencia `prefers-reduced-motion`.
 
 ---
+
+## ▶️ Cómo verlo localmente
+
+Al usar `fetch`, conviene abrir el sitio con un servidor local (por ejemplo, la extensión **Live Server** de VS Code) en lugar de abrir el archivo directamente.
+
+## 🌐 Publicación
+
+El sitio está publicado en **GitHub Pages**:  
+[https://gonzaloorellana.github.io/proyecto-final-ecommerce-Gonzalo-Orellana/](https://gonzaloorellana.github.io/proyecto-final-ecommerce-Gonzalo-Orellana/)

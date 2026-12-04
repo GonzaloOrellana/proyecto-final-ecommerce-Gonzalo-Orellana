@@ -50,15 +50,77 @@
     margin: 0;
 }
 
-/* --- 02. Sistema de Filtrado Nativo por Categorías (100% HTML & CSS Puro) --- */
-.filtro-radio {
+/* --- 02. Herramientas del Catálogo: Buscador, Orden y Filtros (JavaScript) --- */
+.productos__titulo--catalogo {
+    margin-bottom: 1.75rem;
+}
+
+.catalogo-herramientas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.catalogo-buscador {
+    position: relative;
+    flex: 1 1 320px;
+    max-width: 480px;
+}
+
+.catalogo-buscador i {
     position: absolute;
-    opacity: 0;
+    left: 1.15rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-texto-apagado);
     pointer-events: none;
 }
 
-.filtros-bloque {
+.catalogo-buscador__input,
+.catalogo-orden__select {
     width: 100%;
+    padding: 0.85rem 1.25rem 0.85rem 2.85rem;
+    border: 1.5px solid var(--color-borde);
+    border-radius: var(--radius-pill);
+    background: var(--color-blanco);
+    font-family: var(--fuente-cuerpo);
+    font-size: 0.92rem;
+    color: var(--color-texto-principal);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.catalogo-buscador__input:focus,
+.catalogo-orden__select:focus {
+    border-color: var(--color-negro-fondo);
+    box-shadow: 0 0 0 4px rgba(9, 9, 11, 0.08);
+}
+
+.catalogo-orden {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.catalogo-orden__label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.catalogo-orden__select {
+    width: auto;
+    padding-left: 1.25rem;
+    cursor: pointer;
+}
+
+.catalogo-resultado {
+    text-align: center;
+    color: var(--color-texto-suave);
+    font-size: 0.88rem;
+    margin: -2rem 0 2rem;
 }
 
 .catalogo-filtros {
@@ -117,15 +179,8 @@
     text-decoration-color: var(--color-texto-apagado);
 }
 
-/* --- Estado: Pestaña de Filtro Activa (Marcado con Subrayado) --- */
-#cat-todos:checked~.catalogo-filtros label[for="cat-todos"],
-#cat-teclados:checked~.catalogo-filtros label[for="cat-teclados"],
-#cat-mouse:checked~.catalogo-filtros label[for="cat-mouse"],
-#cat-audio:checked~.catalogo-filtros label[for="cat-audio"],
-#cat-laptops:checked~.catalogo-filtros label[for="cat-laptops"],
-#cat-smartphones:checked~.catalogo-filtros label[for="cat-smartphones"],
-#cat-gaming:checked~.catalogo-filtros label[for="cat-gaming"],
-#cat-wearables:checked~.catalogo-filtros label[for="cat-wearables"] {
+/* --- Estado: Pestaña de Filtro Activa (aria-pressed gestionado con JavaScript) --- */
+.filtro-btn[aria-pressed="true"] {
     background: transparent;
     color: var(--color-negro-fondo);
     font-weight: 700;
@@ -135,17 +190,6 @@
     text-underline-offset: 8px;
     text-decoration-thickness: 2.5px;
     text-decoration-color: var(--color-negro-fondo);
-}
-
-/* --- Lógica de Filtrado: Ocultar Productos No Coincidentes --- */
-#cat-teclados:checked~.productos__contenedor-flex .producto-card:not([data-categoria="teclados"]),
-#cat-mouse:checked~.productos__contenedor-flex .producto-card:not([data-categoria="mouse"]),
-#cat-audio:checked~.productos__contenedor-flex .producto-card:not([data-categoria="audio"]),
-#cat-laptops:checked~.productos__contenedor-flex .producto-card:not([data-categoria="laptops"]),
-#cat-smartphones:checked~.productos__contenedor-flex .producto-card:not([data-categoria="smartphones"]),
-#cat-gaming:checked~.productos__contenedor-flex .producto-card:not([data-categoria="gaming"]),
-#cat-wearables:checked~.productos__contenedor-flex .producto-card:not([data-categoria="wearables"]) {
-    display: none;
 }
 
 /* --- 03. Diseño Responsivo (Media Queries - Productos) --- */
@@ -166,5 +210,19 @@
     .pagina-hero--productos .pagina-hero__contenido-izq {
         max-width: 100%;
         text-align: center;
+    }
+
+    .catalogo-herramientas {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .catalogo-buscador {
+        max-width: none;
+        flex-basis: auto;
+    }
+
+    .catalogo-orden {
+        justify-content: space-between;
     }
 }

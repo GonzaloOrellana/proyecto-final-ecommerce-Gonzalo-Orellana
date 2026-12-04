@@ -5,7 +5,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Contacto TechLab Store - Envíanos tu consulta sobre periféricos, hardware y accesorios ergonómicos para programadores.">
+        content="Contactá a TechLab Store: envianos tu consulta sobre productos, envíos o garantías y te respondemos a la brevedad.">
+    <meta name="keywords" content="contacto, consultas, soporte, tienda tecnología, TechLab Store">
+    <meta name="author" content="Gonzalo Orellana">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#09090b">
+    <link rel="canonical" href="https://gonzaloorellana.github.io/proyecto-final-ecommerce-Gonzalo-Orellana/pages/contacto.html">
+
+    <!-- --- SEO: Open Graph (vista previa al compartir en redes) --- -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:site_name" content="TechLab Store">
+    <meta property="og:title" content="Contacto | TechLab Store">
+    <meta property="og:description" content="Contactá a TechLab Store: envianos tu consulta sobre productos, envíos o garantías y te respondemos a la brevedad.">
+    <meta property="og:url" content="https://gonzaloorellana.github.io/proyecto-final-ecommerce-Gonzalo-Orellana/pages/contacto.html">
+    <meta property="og:image" content="https://gonzaloorellana.github.io/proyecto-final-ecommerce-Gonzalo-Orellana/img/hero.png">
+    <meta name="twitter:card" content="summary_large_image">
     <title>Contacto - TechLab Store</title>
 
     <!-- --- Recurso: Tipografías Google Fonts (Michroma, Plus Jakarta Sans, DM Sans y Monoton) --- -->
@@ -23,45 +38,72 @@
 
     <!-- --- Estilos: Hoja de Estilos Específica de Contacto --- -->
     <link rel="stylesheet" href="../css/contacto.css">
+
+    <!-- --- Interactividad: Script externo (API, carrito, validaciones) --- -->
+    <script src="../js/script.js" defer></script>
 </head>
 
 <body>
+
+    <!-- --- Accesibilidad: Enlace para saltar directamente al contenido principal --- -->
+    <a href="#contenido-principal" class="saltar-contenido">Saltar al contenido principal</a>
 
     <!-- --- 01. Header y Barra de Navegación --- -->
     <header class="header">
         <div class="header__contenedor">
             <a href="../index.html" class="header__marca">
-                <i class="fa-solid fa-laptop-code header__logo-icono"></i>
+                <i class="fa-solid fa-laptop-code header__logo-icono" aria-hidden="true"></i>
                 <span class="header__titulo">TechLab<span>.</span></span>
             </a>
 
             <!-- --- Subcomponente: Grupo de Navegación y Carrito --- -->
             <div class="header__derecha">
-                <nav class="nav">
+                <nav class="nav" id="menu-principal" aria-label="Navegación principal">
+                    <!-- --- Subcomponente: Encabezado del menú lateral (solo visible en celulares) --- -->
+                    <div class="nav__panel-header">
+                        <span class="nav__panel-titulo">Menú</span>
+                        <button type="button" class="nav__cerrar" id="btn-cerrar-menu" aria-label="Cerrar menú">
+                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                        </button>
+                    </div>
                     <ul class="nav__lista">
                         <li class="nav__item"><a href="../index.html" class="nav__enlace">Inicio</a></li>
                         <li class="nav__item"><a href="productos.html" class="nav__enlace">Productos</a></li>
-                        <li class="nav__item"><a href="contacto.html" class="nav__enlace nav__enlace--activo">Contacto</a></li>
-                        <li class="nav__item">
-                            <button type="button" class="nav__enlace nav__enlace--carrito" aria-label="Carrito de compras" title="Carrito">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none">
-                                    <path
-                                        d="M9.99995 13.25C9.58573 13.25 9.24995 13.5858 9.24995 14C9.24995 14.4142 9.58573 14.75 9.99995 14.75H13.9999C14.4142 14.75 14.7499 14.4142 14.7499 14C14.7499 13.5858 14.4142 13.25 13.9999 13.25H9.99995Z"
-                                        fill="currentColor" />
-                                    <path fill-rule="evenodd" clip-rule="evenodd"
-                                        d="M14.6645 2.32919C15.035 2.14395 15.4855 2.29412 15.6708 2.6646L17.4841 6.2912C17.9116 6.31294 18.3015 6.34614 18.6548 6.39687C19.7105 6.54845 20.5843 6.87432 21.2053 7.64247C21.8263 8.41062 21.9618 9.33329 21.8888 10.3973C21.8181 11.4285 21.5394 12.7289 21.191 14.3545L20.7396 16.4612C20.5047 17.5577 20.3141 18.4471 20.0743 19.1419C19.8244 19.866 19.4949 20.4614 18.9323 20.9163C18.3696 21.3711 17.7184 21.5685 16.958 21.6611C16.2284 21.75 15.3188 21.75 14.1974 21.75H9.80252C8.6812 21.75 7.77159 21.75 7.04196 21.6611C6.28159 21.5685 5.63033 21.3711 5.06769 20.9163C4.50505 20.4614 4.17561 19.866 3.92569 19.1419C3.68586 18.4471 3.49529 17.5577 3.26035 16.4612L2.80893 14.3546C2.46055 12.7289 2.18188 11.4285 2.11115 10.3973C2.03816 9.33329 2.17371 8.41062 2.7947 7.64247C3.41568 6.87432 4.28947 6.54845 5.34519 6.39687C5.69846 6.34615 6.08832 6.31294 6.51583 6.2912L8.32913 2.6646C8.51437 2.29412 8.96487 2.14395 9.33536 2.32919C9.70584 2.51443 9.85601 2.96494 9.67077 3.33542L8.21244 6.25207C8.576 6.25 8.95865 6.25001 9.36076 6.25001H14.6392C15.0412 6.25001 15.424 6.25 15.7875 6.25207L14.3291 3.33542C14.1439 2.96494 14.2941 2.51443 14.6645 2.32919ZM5.73206 7.85873L5.32913 8.6646C5.14388 9.03509 5.29405 9.48559 5.66454 9.67083C6.03502 9.85607 6.48553 9.70591 6.67077 9.33542L7.45802 7.76092C8.02842 7.75035 8.67786 7.75001 9.42191 7.75001H14.5781C15.3221 7.75001 15.9715 7.75035 16.5419 7.76092L17.3291 9.33542C17.5144 9.70591 17.9649 9.85607 18.3354 9.67083C18.7058 9.48559 18.856 9.03509 18.6708 8.6646L18.2678 7.85872C18.327 7.86588 18.3849 7.87351 18.4416 7.88164C19.3255 8.00855 19.7592 8.23967 20.0388 8.58549C20.3136 8.92548 20.4488 9.38794 20.3953 10.25H3.60471C3.55112 9.38794 3.68634 8.92548 3.9612 8.58549C4.24076 8.23967 4.67449 8.00855 5.55837 7.88164C5.61501 7.87351 5.67289 7.86588 5.73206 7.85873ZM4.28844 14.1C4.09145 13.1807 3.92663 12.409 3.80694 11.75H20.193C20.0733 12.409 19.9085 13.1807 19.7115 14.1L19.2829 16.1C19.0355 17.2546 18.8629 18.0541 18.6564 18.6525C18.4565 19.2314 18.2517 19.5376 17.9893 19.7498C17.7268 19.9619 17.3845 20.0981 16.7766 20.1721C16.1482 20.2487 15.3302 20.25 14.1495 20.25H9.85048C8.66972 20.25 7.85175 20.2487 7.22341 20.1721C6.61545 20.0981 6.27314 19.9619 6.01071 19.7498C5.74827 19.5376 5.54343 19.2314 5.3436 18.6525C5.13707 18.0541 4.96442 17.2546 4.71701 16.1L4.28844 14.1Z"
-                                        fill="currentColor" />
-                                </svg>
-                            </button>
-                        </li>
+                        <li class="nav__item"><a href="../index.html#testimonios" class="nav__enlace">Reseñas</a></li>
+                        <li class="nav__item"><a href="contacto.html" class="nav__enlace nav__enlace--activo" aria-current="page">Contacto</a></li>
                     </ul>
                 </nav>
+
+                <!-- --- Subcomponente: Botón del carrito con contador --- -->
+                <button type="button" class="nav__enlace nav__enlace--carrito" id="btn-carrito"
+                    aria-label="Abrir carrito de compras" aria-controls="carrito"
+                    aria-expanded="false" title="Carrito">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                        <path
+                            d="M9.99995 13.25C9.58573 13.25 9.24995 13.5858 9.24995 14C9.24995 14.4142 9.58573 14.75 9.99995 14.75H13.9999C14.4142 14.75 14.7499 14.4142 14.7499 14C14.7499 13.5858 14.4142 13.25 13.9999 13.25H9.99995Z"
+                            fill="currentColor" />
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M14.6645 2.32919C15.035 2.14395 15.4855 2.29412 15.6708 2.6646L17.4841 6.2912C17.9116 6.31294 18.3015 6.34614 18.6548 6.39687C19.7105 6.54845 20.5843 6.87432 21.2053 7.64247C21.8263 8.41062 21.9618 9.33329 21.8888 10.3973C21.8181 11.4285 21.5394 12.7289 21.191 14.3545L20.7396 16.4612C20.5047 17.5577 20.3141 18.4471 20.0743 19.1419C19.8244 19.866 19.4949 20.4614 18.9323 20.9163C18.3696 21.3711 17.7184 21.5685 16.958 21.6611C16.2284 21.75 15.3188 21.75 14.1974 21.75H9.80252C8.6812 21.75 7.77159 21.75 7.04196 21.6611C6.28159 21.5685 5.63033 21.3711 5.06769 20.9163C4.50505 20.4614 4.17561 19.866 3.92569 19.1419C3.68586 18.4471 3.49529 17.5577 3.26035 16.4612L2.80893 14.3546C2.46055 12.7289 2.18188 11.4285 2.11115 10.3973C2.03816 9.33329 2.17371 8.41062 2.7947 7.64247C3.41568 6.87432 4.28947 6.54845 5.34519 6.39687C5.69846 6.34615 6.08832 6.31294 6.51583 6.2912L8.32913 2.6646C8.51437 2.29412 8.96487 2.14395 9.33536 2.32919C9.70584 2.51443 9.85601 2.96494 9.67077 3.33542L8.21244 6.25207C8.576 6.25 8.95865 6.25001 9.36076 6.25001H14.6392C15.0412 6.25001 15.424 6.25 15.7875 6.25207L14.3291 3.33542C14.1439 2.96494 14.2941 2.51443 14.6645 2.32919ZM5.73206 7.85873L5.32913 8.6646C5.14388 9.03509 5.29405 9.48559 5.66454 9.67083C6.03502 9.85607 6.48553 9.70591 6.67077 9.33542L7.45802 7.76092C8.02842 7.75035 8.67786 7.75001 9.42191 7.75001H14.5781C15.3221 7.75001 15.9715 7.75035 16.5419 7.76092L17.3291 9.33542C17.5144 9.70591 17.9649 9.85607 18.3354 9.67083C18.7058 9.48559 18.856 9.03509 18.6708 8.6646L18.2678 7.85872C18.327 7.86588 18.3849 7.87351 18.4416 7.88164C19.3255 8.00855 19.7592 8.23967 20.0388 8.58549C20.3136 8.92548 20.4488 9.38794 20.3953 10.25H3.60471C3.55112 9.38794 3.68634 8.92548 3.9612 8.58549C4.24076 8.23967 4.67449 8.00855 5.55837 7.88164C5.61501 7.87351 5.67289 7.86588 5.73206 7.85873ZM4.28844 14.1C4.09145 13.1807 3.92663 12.409 3.80694 11.75H20.193C20.0733 12.409 19.9085 13.1807 19.7115 14.1L19.2829 16.1C19.0355 17.2546 18.8629 18.0541 18.6564 18.6525C18.4565 19.2314 18.2517 19.5376 17.9893 19.7498C17.7268 19.9619 17.3845 20.0981 16.7766 20.1721C16.1482 20.2487 15.3302 20.25 14.1495 20.25H9.85048C8.66972 20.25 7.85175 20.2487 7.22341 20.1721C6.61545 20.0981 6.27314 19.9619 6.01071 19.7498C5.74827 19.5376 5.54343 19.2314 5.3436 18.6525C5.13707 18.0541 4.96442 17.2546 4.71701 16.1L4.28844 14.1Z"
+                            fill="currentColor" />
+                    </svg>
+                    <span class="carrito-contador" id="carrito-contador">0</span>
+                </button>
+
+                <!-- --- Subcomponente: Botón hamburguesa (abre el menú en celulares) --- -->
+                <button type="button" class="nav__hamburguesa" id="btn-menu" aria-label="Abrir menú"
+                    aria-controls="menu-principal" aria-expanded="false">
+                    <span class="nav__hamburguesa-linea" aria-hidden="true"></span>
+                    <span class="nav__hamburguesa-linea" aria-hidden="true"></span>
+                    <span class="nav__hamburguesa-linea" aria-hidden="true"></span>
+                </button>
             </div>
         </div>
+        <!-- --- Fondo difuminado detrás del menú lateral --- -->
+        <div class="nav-overlay" id="nav-overlay" hidden></div>
     </header>
 
     <!-- --- Contenido Principal (Main) --- -->
-    <main class="main main--contacto-completo">
+    <main id="contenido-principal" tabindex="-1" class="main main--contacto-completo">
 
         <!-- --- 02. Sección Contacto (Banner Macro y Formulario Integrado) --- -->
         <section id="contacto" class="seccion--contacto seccion--contacto-pantalla-completa">
@@ -70,33 +112,44 @@
                 <div class="contacto__contenido">
                     <h1 class="contacto__titulo">Contacto</h1>
 
-                    <form class="formulario-contacto" action="https://formspree.io/f/xkjgeezn" method="POST">
+                    <p class="contacto__intro">¿Tenés dudas sobre un producto o tu pedido? Completá el formulario y te respondemos a la brevedad.</p>
+
+                    <!-- --- Formulario gestionado con Formspree + validación en script.js --- -->
+                    <form class="formulario-contacto" id="form-contacto" action="https://formspree.io/f/xkjgeezn"
+                        method="POST" novalidate>
                         <div class="formulario-contacto__fila">
                             <div class="campo">
                                 <label for="nombre" class="campo__label">Nombre completo</label>
                                 <input type="text" id="nombre" name="nombre" class="campo__input campo__input--pill"
-                                    placeholder="Ej: Juan Pérez" required>
+                                    placeholder="Ej: Juan Pérez" autocomplete="name" minlength="3" required
+                                    aria-describedby="error-nombre">
+                                <p class="campo__error" id="error-nombre" aria-live="polite"></p>
                             </div>
 
                             <div class="campo">
                                 <label for="email" class="campo__label">Correo electrónico</label>
                                 <input type="email" id="email" name="email" class="campo__input campo__input--pill"
-                                    placeholder="juan@correo.com" required>
+                                    placeholder="juan@correo.com" autocomplete="email" required
+                                    aria-describedby="error-email">
+                                <p class="campo__error" id="error-email" aria-live="polite"></p>
                             </div>
                         </div>
 
                         <div class="campo">
                             <label for="mensaje" class="campo__label">Mensaje y consulta</label>
                             <textarea id="mensaje" name="mensaje" rows="4" class="campo__textarea"
-                                placeholder="Escribe aquí tu consulta o requerimiento..." required></textarea>
+                                placeholder="Escribe aquí tu consulta o requerimiento..." minlength="10" required
+                                aria-describedby="error-mensaje"></textarea>
+                            <p class="campo__error" id="error-mensaje" aria-live="polite"></p>
                         </div>
 
                         <div class="formulario-contacto__acciones">
-                            <button type="submit" class="btn btn--contacto-pill">
+                            <button type="submit" class="btn btn--contacto-pill" id="btn-enviar-contacto">
                                 <span>ENVIAR MENSAJE</span>
-                                <i class="fa-solid fa-arrow-right"></i>
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                             </button>
                         </div>
+                        <p class="formulario-contacto__estado" id="form-contacto-estado" role="status" aria-live="polite"></p>
                     </form>
                 </div>
             </div>
@@ -109,7 +162,7 @@
         <div class="footer__contenedor">
             <div class="footer__columna-marca">
                 <div class="footer__logo">
-                    <i class="fa-solid fa-laptop-code"></i>
+                    <i class="fa-solid fa-laptop-code" aria-hidden="true"></i>
                     <span>TechLab<strong>.</strong></span>
                 </div>
                 <p class="footer__texto">
@@ -133,12 +186,9 @@
             <div class="footer__columna-redes">
                 <span class="footer__titulo-columna">Comunidad</span>
                 <div class="footer__redes">
-                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i
-                            class="fa-brands fa-github"></i></a>
-                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i
-                            class="fa-brands fa-linkedin-in"></i></a>
-                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i
-                            class="fa-brands fa-instagram"></i></a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
                 </div>
             </div>
         </div>
@@ -146,6 +196,47 @@
             <p>© 2026 TechLab Store. Todos los derechos reservados.</p>
         </div>
     </footer>
+
+    <!-- --- Carrito de Compras (Panel lateral dinámico gestionado desde script.js) --- -->
+    <div class="carrito-overlay" id="carrito-overlay" hidden></div>
+    <aside class="carrito" id="carrito" role="dialog" aria-modal="true" aria-labelledby="carrito-titulo" hidden>
+        <div class="carrito__header">
+            <h2 id="carrito-titulo" class="carrito__titulo">Tu carrito</h2>
+            <button type="button" class="carrito__cerrar" id="btn-cerrar-carrito" aria-label="Cerrar carrito">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <!-- --- Subcomponente: Lista de productos agregados --- -->
+        <ul class="carrito__lista" id="carrito-lista" aria-label="Productos en el carrito"></ul>
+
+        <!-- --- Subcomponente: Estado vacío --- -->
+        <div class="carrito__vacio" id="carrito-vacio">
+            <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+            <p>Tu carrito está vacío.</p>
+        </div>
+
+        <!-- --- Subcomponente: Resumen, total y acciones de compra --- -->
+        <div class="carrito__footer" id="carrito-footer">
+            <div class="carrito__resumen">
+                <span>Productos</span>
+                <span id="carrito-cantidad">0</span>
+            </div>
+            <div class="carrito__resumen carrito__resumen--total">
+                <span>Total</span>
+                <strong id="carrito-total" aria-live="polite">US$ 0,00</strong>
+            </div>
+            <button type="button" class="btn btn--destacado carrito__comprar" id="btn-comprar">
+                Finalizar compra
+            </button>
+            <button type="button" class="carrito__vaciar" id="btn-vaciar">
+                <i class="fa-solid fa-trash-can" aria-hidden="true"></i> Vaciar carrito
+            </button>
+        </div>
+    </aside>
+
+    <!-- --- Mensajes emergentes (toast) para notificar acciones al usuario --- -->
+    <div class="toast-contenedor" id="toast-contenedor" role="status" aria-live="polite"></div>
 
 </body>
 
